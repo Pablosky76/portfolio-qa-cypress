@@ -5,12 +5,13 @@ describe('Smoke · Portada · accesos directos', () => {
   });
 
   it('ENT-01 · presenta a Pablo y abre el caso de estudio en un clic', () => {
-    cy.findByRole('heading', { level: 1, name: 'Soy Pablo Gutiérrez Mata' }).should('be.visible');
+    cy.findByRole('heading', { level: 1, name: 'Pablo Gutiérrez Mata' }).should('be.visible');
     cy.get('.cover-role').should('contain', 'QA Automation');
     cy.get('#realm-shell').should('not.be.visible');
     cy.get('#qa-entry-link').should('be.visible').and('have.attr', 'href', 'proyecto.html').click();
     cy.location('pathname').should('eq', '/proyecto');
-    cy.get('#pipeline').should('contain', 'Un pipeline que puedes inspeccionar');
+    cy.get('#pipeline').findByRole('link', { name: 'Workflow YAML' }).should('have.attr', 'href')
+      .and('match', /\/\.github\/workflows\/cypress\.yml$/);
   });
 
   it('ENT-03 · abre el perfil profesional desde la bienvenida', () => {
@@ -31,7 +32,7 @@ describe('Smoke · Contenido · perfil y enlaces profesionales', () => {
     cy.title().should('include', 'Perfil profesional');
     cy.get('html').should('have.attr', 'lang', 'es');
     cy.get('h1').should('have.length', 1).and('contain', 'Pablo');
-    cy.get('.role').should('contain', 'QA Tester');
+    cy.get('.reading-role').should('have.text', 'QA Automation');
     cy.get('#experience').should('contain', 'QA Automation Trainee');
     cy.get('#skills').should('contain', 'Cypress');
     cy.get('#education').should('contain', 'Cypress Automation Bootcamp');

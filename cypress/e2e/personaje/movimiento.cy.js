@@ -203,4 +203,22 @@ describe('Movimiento · entradas y parada segura', () => {
       });
     });
   });
+
+  it('INP-07 · avanza con un toque sin arrastrar el joystick', () => {
+    cy.viewport(390, 844);
+    cy.get('#controls-action').click();
+    cy.get('[data-layout=mobile]').click();
+    cy.get('#controls-confirm').click();
+
+    cy.window().should(ventana => {
+      expect(ventana.localStorage.getItem('pablo-realm-visit-v1')).not.to.be.null;
+    }).then(ventana => {
+      const inicio = JSON.parse(ventana.localStorage.getItem('pablo-realm-visit-v1'));
+      cy.findByRole('button', { name: 'Avanzar', exact: true }).click();
+      cy.window().should(actual => {
+        const visita = JSON.parse(actual.localStorage.getItem('pablo-realm-visit-v1'));
+        expect(Math.hypot(visita.x - inicio.x, visita.z - inicio.z)).to.be.greaterThan(0.2);
+      });
+    });
+  });
 });

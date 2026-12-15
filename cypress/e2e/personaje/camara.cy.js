@@ -67,4 +67,33 @@ describe('Cámara · rueda y arrastre nativos', () => {
       });
     });
   });
+
+  it('CAM-05 · cambia la orientación de la cámara mediante un botón', () => {
+    cy.window().should(ventana => {
+      expect(ventana.localStorage.getItem('pablo-realm-visit-v1')).not.to.be.null;
+    }).then(ventana => {
+      const inicio = JSON.parse(ventana.localStorage.getItem('pablo-realm-visit-v1'));
+      cy.get('.camera-tools summary').click();
+      cy.findByRole('button', { name: 'Girar a la izquierda', exact: true }).focus();
+      cy.realPress('Enter');
+      cy.window().should(actual => {
+        const visita = JSON.parse(actual.localStorage.getItem('pablo-realm-visit-v1'));
+        expect(Math.abs(visita.yaw - inicio.yaw)).to.be.greaterThan(0.1);
+      }).then(actual => {
+        const recorrido = JSON.parse(actual.localStorage.getItem('pablo-realm-visit-v1'));
+        cy.get('.camera-tools summary').click();
+        cy.get('#camera-action').click().should('have.attr', 'aria-pressed', 'true');
+        cy.get('.camera-tools summary').click();
+        cy.findByRole('button', { name: 'Girar a la derecha', exact: true }).click();
+        cy.get('.camera-tools summary').click();
+        cy.get('#camera-action').click().should('have.attr', 'aria-pressed', 'false');
+        cy.window().should(ventana => {
+          const visita = JSON.parse(ventana.localStorage.getItem('pablo-realm-visit-v1'));
+          expect(visita.savedAt).to.be.greaterThan(recorrido.savedAt);
+          expect(visita.yaw).to.be.closeTo(recorrido.yaw, 0.001);
+          expect(visita.pitch).to.be.closeTo(recorrido.pitch, 0.001);
+        });
+      });
+    });
+  });
 });

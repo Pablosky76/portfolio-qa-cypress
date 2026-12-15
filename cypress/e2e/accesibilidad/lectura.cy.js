@@ -11,11 +11,18 @@ describe('Lectura · pantallas estrechas y controles', () => {
   it('LEC-02 · la ficha del proyecto cabe en 390 píxeles', () => {
     cy.viewport(390, 780);
     cy.visit('/proyecto.html');
-    cy.get('h1').should('contain', 'Un reino de ideas');
-    cy.get('#pipeline a[href$="/.github/workflows/cypress.yml"]').should('contain', 'workflow');
+    cy.findByRole('heading', { level: 1, name: 'El Archivo de la Alianza' }).should('be.visible');
+    cy.get('#pipeline a[href$="/.github/workflows/cypress.yml"]').should('be.visible');
     cy.injectAxe();
     cy.checkA11y();
     cy.document().then(doc => {
+      expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth);
+    });
+    cy.viewport(320, 780);
+    cy.document().then(doc => {
+      doc.documentElement.style.fontSize = '200%';
+    });
+    cy.document().should(doc => {
       expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth);
     });
   });

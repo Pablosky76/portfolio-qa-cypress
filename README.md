@@ -1,28 +1,28 @@
 # Portfolio QA · Cypress
 
-128 casos para el [portfolio 3D de Pablo Gutiérrez Mata](https://portfolio-3d-9mtr.vercel.app), organizados en tres tandas. Cubren tanto el recorrido profesional como el mundo interactivo.
+132 casos para el portfolio 3D de Pablo Gutiérrez Mata, organizados en tres tandas. La revisión AURA cubre el recorrido profesional y el mundo interactivo en el código local del rediseño. Los informes enlazados en el portfolio documentan la referencia publicada de 128 casos. [Portfolio publicado](https://portfolio-3d-9mtr.vercel.app).
 
 ## Las tres tandas
 
 | Tanda | Casos | Objetivo | Herramientas añadidas |
 | --- | ---: | --- | --- |
-| 1 | 41 | Entrada, perfil, CV, personaje, cámara, salto, castillo y ajustes | Cypress y reporte Mochawesome |
-| 2 | 44 | Teclado, foco, mapa, pantallas, cámara, movimiento y contacto | Testing Library y eventos nativos con cypress-real-events |
+| 1 | 43 | Entrada, perfil, CV, personaje, cámara, salto, castillo y ajustes | Cypress y reporte Mochawesome |
+| 2 | 46 | Teclado, foco, mapa, pantallas, cámara, movimiento y contacto | Testing Library y eventos nativos con cypress-real-events |
 | 3 | 43 | Visitas guardadas, errores de carga y accesibilidad | cypress-axe y axe-core |
 
-Son 128 escenarios distintos, no 128 ejecuciones del mismo caso en diferentes navegadores. La reorganización smoke integra los bloques de teclado y lectura: la batería tiene 128 casos, ocho de ellos seleccionados como smoke. Los resultados anteriores de 120 casos son históricos. Los 24 archivos se agrupan en cinco áreas; las tandas son grupos de ejecución independientes de las carpetas. El [plan e inventario](docs/plan-de-pruebas.md) relaciona los IDs con sus escenarios; los [resultados](docs/resultados.md) distinguen comprobaciones aprobadas, fallos y límites.
+La batería contiene 132 escenarios distintos, ocho de ellos seleccionados para smoke. Los 24 archivos se agrupan en cinco áreas. Las tandas son grupos de ejecución independientes de las carpetas. Consulta el [plan e inventario](docs/plan-de-pruebas.md) y el historial de [resultados](docs/resultados.md).
 
 ## Organización por áreas
 
 | Carpeta | Contenido | Casos | Comando |
 | --- | --- | ---: | --- |
-| `entrada/` | Bienvenida, contenido profesional, CV, pantallas y contacto | 12 | `npm run test:area:entrada` |
+| `entrada/` | Bienvenida, contenido profesional, CV, pantallas y contacto | 14 | `npm run test:area:entrada` |
 | `navegacion/` | Menús, paneles, castillo, mapa y foco del teclado | 35 | `npm run test:area:navegacion` |
-| `personaje/` | Acciones, cámara, movimiento, controles y preferencias | 38 | `npm run test:area:personaje` |
+| `personaje/` | Acciones, cámara, movimiento, controles y preferencias | 40 | `npm run test:area:personaje` |
 | `persistencia/` | Visitas guardadas y recuperación ante fallos | 27 | `npm run test:area:persistencia` |
 | `accesibilidad/` | Auditorías automáticas con axe | 16 | `npm run test:area:accesibilidad` |
 
-Los comandos por categoría seleccionan archivos completos: algunos incluyen casos smoke de otras categorías al compartir archivo. `test:area:entrada` reúne toda el área de entrada. Las tandas son de 41, 44 y 43 casos y no dependen de cuántas carpetas haya.
+Los comandos por categoría seleccionan archivos completos. Algunos incluyen casos smoke de otras categorías al compartir archivo. `test:area:entrada` reúne toda el área de entrada.
 
 ## Ejecutar
 
@@ -37,7 +37,7 @@ npm run test:tanda3
 npm run cy:open
 ```
 
-`npm test` ejecuta los 128 casos. Las tandas ejecutan 41, 44 y 43 respectivamente. También existen comandos por categoría, por ejemplo `npm run test:mapa`, `npm run test:persistencia` y `npm run test:accesibilidad`. `test:smoke` ejecuta ocho casos esenciales de perfil y reino, incluidos en los 128 escenarios; `test:realm` selecciona los archivos de paneles e interacciones del reino.
+`npm test` ejecuta los 132 casos. Las tandas ejecutan 43, 46 y 43, respectivamente. `npm run test:mapa`, `npm run test:persistencia` y `npm run test:accesibilidad` ejecutan categorías concretas. `test:smoke` selecciona ocho casos esenciales de perfil y reino. `test:realm` selecciona los archivos de paneles e interacciones del reino.
 
 Para otro despliegue compatible: `CYPRESS_BASE_URL=https://tu-despliegue.example npm test`. Si ejecutas desde una aplicación basada en Electron: `env -u ELECTRON_RUN_AS_NODE npm test`.
 
@@ -64,19 +64,19 @@ GitHub Actions ejecuta las tres tandas en trabajos separados y conserva reportes
 
 ## Límites
 
-128 casos no garantizan por sí solos una calidad total. No hay comparación de píxeles, medición de FPS, pruebas completas de colisiones ni comprobación visual de mallas y animaciones. Un canvas visible con dimensiones válidas no demuestra que todos los objetos 3D se dibujen correctamente. Los tamaños de pantalla simulados no sustituyen dispositivos táctiles reales.
+La batería comprueba la interacción mediante tamaños de pantalla simulados. Las colisiones completas, la fidelidad visual de las mallas, las animaciones y el rendimiento requieren comprobaciones específicas.
 
 Axe detecta parte de los problemas del documento HTML; no evalúa la comprensión de la escena 3D ni certifica conformidad WCAG. Quedan revisiones manuales de lector de pantalla, contraste visual sobre la escena, navegación completa, rendimiento, audio y dispositivos reales. El sitio puede cambiar independientemente de este repositorio; los fallos deben investigarse antes de modificar una expectativa.
 
 ## Mantenimiento de herramientas
 
-Versiones fijadas en `package-lock.json`. Cypress 15.21.1 y el reporte 5.0.0 sustituyen versiones con avisos de seguridad. Los `overrides` de `glob` y `minimatch` se limitan a Mocha, que todavía declara versiones vulnerables en sus dependencias. Retirarlos cuando Mocha incorpore versiones corregidas y repetir la batería y la generación del HTML. No son dependencias que se publiquen en el portfolio.
+Las versiones quedan fijadas en `package-lock.json`. La revisión AURA actualizó `cross-spawn`, `minimatch` y `ws` dentro de las dependencias de desarrollo. Cypress 15.21.2 corrige el fallo que interrumpía ejecuciones con varios archivos en Chrome 158 y actualiza la validación de orígenes de sus propias herramientas. Los `overrides` de `glob` y `minimatch` se limitan a Mocha. [Notas de Cypress 15.21.2](https://docs.cypress.io/app/references/changelog#15-21-2).
 
 Para revisar herramientas: `npm audit`. Un resultado sin avisos solo describe la base de vulnerabilidades disponible en ese momento.
 
 Los cambios de accesibilidad detectados por esta batería se registran en [incidencias](docs/incidencias.md), con su reproducción y corrección. Sirven como ejemplos concretos para explicar cómo una prueba aporta información y protege una corrección.
 
-Para estudiar los casos antes de una entrevista: [entender y explicar el proyecto](docs/explicar-el-proyecto.md). Para practicar todos los escenarios, consultar la [guía completa de defensa de los 128 tests](docs/defender-todos-los-tests.md).
+Las guías de entrevista explican el proyecto y los 128 escenarios del alcance anterior. [Entender y explicar el proyecto](docs/explicar-el-proyecto.md), [defensa de los 128 tests](docs/defender-todos-los-tests.md).
 
 Las acciones oficiales de GitHub se fijan en versiones concretas: [checkout 7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), [setup-node 7.1.0](https://github.com/actions/setup-node/releases/tag/v7.1.0) y [upload-artifact 7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2). Su entorno interno usa Node 24; los tests del proyecto siguen ejecutándose con Node 22.
 
@@ -90,6 +90,8 @@ Las acciones oficiales de GitHub se fijan en versiones concretas: [checkout 7.0.
 Consulta [regresión](docs/regresion.md) antes de ejecutar y completa el [registro de validación](docs/validacion-pendiente.md) con evidencias reales. Actions compara las huellas de los recursos declarados al principio/final de cada trabajo. Una diferencia invalida la referencia de versión. `npm run test:infra` comprueba esa herramienta sin abrir el navegador ni acceder al sitio.
 
 ## Destino de las pruebas
+
+Para validar la revisión AURA desde este repositorio, inicia `node ../portfolio-3d/scripts/serve-local.mjs` en un terminal. Sirve `portfolio-3d/dist` con las rutas y cabeceras locales del entorno de alojamiento. En otro terminal ejecuta `CYPRESS_BASE_URL=http://127.0.0.1:8766 npm run test:regresion`. También sirve un despliegue que corresponda a la misma revisión.
 
 El destino habitual es Vercel: https://portfolio-3d-9mtr.vercel.app. Cypress y la comprobación de huellas apuntan a este dominio; GitHub Actions lo declara mediante `CYPRESS_BASE_URL`. En GitHub Actions se puede ejecutar manualmente con `site_url` para validar una versión accesible desde el runner. Smoke, las tres tandas y sus huellas usan ese mismo destino. En local se puede establecer `CYPRESS_BASE_URL` para ambos comandos. Los resultados históricos de Sites conservan su URL y versión originales.
 

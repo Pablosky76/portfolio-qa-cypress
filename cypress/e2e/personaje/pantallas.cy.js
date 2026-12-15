@@ -41,6 +41,15 @@ describe('Pantallas · mundo en móvil y cambios de tamaño', () => {
     cy.get('#scene').should(($canvas) => {
       expect($canvas[0].getBoundingClientRect().width).to.eq(1440);
     });
+    cy.get('#marker, .room-marker, .npc-label, .district-label').should(($labels) => {
+      const visible = [...$labels].filter(label => Cypress.dom.isVisible(label));
+      expect(visible.some(label => label.id === 'marker')).to.be.true;
+      for (const label of visible) {
+        const {x, y, width, height} = label.getBoundingClientRect();
+        const hit = label.ownerDocument.elementFromPoint(x + width / 2, y + height / 2);
+        expect(label.contains(hit), label.textContent.trim()).to.be.true;
+      }
+    });
   });
 
   it('MOV-04 · los botones de cámara y montura son utilizables en móvil', () => {
@@ -83,7 +92,7 @@ describe('Pantallas · mundo en móvil y cambios de tamaño', () => {
     cy.get('#touch-pad').should('be.visible');
     cy.findByRole('link', { name: 'Volver al inicio' }).should('be.visible').focus().realPress('Enter');
     cy.location('pathname').should('eq', '/');
-    cy.findByRole('heading', { level: 1, name: 'Soy Pablo Gutiérrez Mata' }).should('be.visible');
+    cy.findByRole('heading', { level: 1, name: 'Pablo Gutiérrez Mata' }).should('be.visible');
     cy.findByRole('button', { name: 'Continuar partida' }).should('exist');
   });
 });

@@ -97,6 +97,7 @@ describe('Recuperación · datos inválidos y recursos no disponibles', () => {
     cy.get('#controls-dialog', { timeout: 60000 }).should('be.visible');
     cy.get('#music-enabled').uncheck();
     cy.get('#controls-confirm').click();
+    cy.get('@interior.all').should('have.length', 0);
     cy.get('#marker').click();
     cy.wait('@interior');
     cy.get('body').should('not.have.class', 'inside');
@@ -118,7 +119,21 @@ describe('Recuperación · datos inválidos y recursos no disponibles', () => {
     cy.get('#controls-dialog', { timeout: 60000 }).should('be.visible');
     cy.get('#music-enabled').uncheck();
     cy.get('#controls-confirm').click();
-    cy.get('#scene').should('be.visible');
+    const sampleScene = canvas => {
+      const context = canvas.getContext('2d');
+      return [.18, .4, .64, .79].flatMap(x => [.16, .43, .69].map(y => {
+        return Array.from(context.getImageData(Math.floor(canvas.width * x), Math.floor(canvas.height * y), 1, 1).data).join(',');
+      }));
+    };
+    let daytime;
+    cy.get('#scene').should('be.visible').should(($canvas) => {
+      expect(new Set(sampleScene($canvas[0])).size).to.be.greaterThan(2);
+    }).then(($canvas) => { daytime = sampleScene($canvas[0]); });
+    cy.get('#theme-action').click();
+    cy.get('#theme-action').should('have.attr', 'aria-pressed', 'true');
+    cy.get('#scene').should(($canvas) => {
+      expect(sampleScene($canvas[0])).not.to.deep.equal(daytime);
+    });
     cy.get('#mount-action').click();
     cy.get('#mount-action').should('have.attr', 'aria-pressed', 'true');
     cy.get('#map-action').click();

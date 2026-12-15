@@ -1,22 +1,24 @@
-# Plan de pruebas · 128 casos
+# Plan de pruebas · 132 casos
 
-Aplicación: Archivo de la Alianza. Ampliación: 12 de noviembre de 2026.
+Archivo de la Alianza. Inventario actualizado el 9 de diciembre de 2026.
 
 ## Riesgos y alcance
 
 Prioridad alta: acceso al portfolio y CV, recuperación frente a fallos, conservación de visitas, controles utilizables y accesibilidad. Prioridad media: cámara, montura, mapa y preferencias. Los casos del mundo verifican estados observables y movimiento, sin certificar toda la física o el render.
 
-Los archivos se agrupan en cinco áreas: entrada, navegación, personaje, persistencia y accesibilidad. Las categorías de las tablas conservan los nombres de los comandos específicos. Las tandas contienen 41, 44 y 43 casos.
+Los archivos se agrupan en entrada, navegación, personaje, persistencia y accesibilidad. Las categorías de las tablas conservan los nombres de los comandos específicos. Las tandas contienen 43, 46 y 43 casos.
 
 ## Inventario por tanda
 
-### Tanda 1 · 41 casos
+### Tanda 1 · 43 casos
 
 Comando: `npm run test:tanda1`.
 
 | Área | ID | Escenario |
 | --- | --- | --- |
 | [entrada](../cypress/e2e/entrada/bienvenida.cy.js) | ENT-02 | ofrece el CV y el contacto directamente sin cargar el juego |
+| [entrada](../cypress/e2e/entrada/bienvenida.cy.js) | ENT-04 | abre los proyectos y el contacto mediante anclas de la portada |
+| [entrada](../cypress/e2e/entrada/bienvenida.cy.js) | ENT-05 | sirve la identidad y la experiencia en el HTML inicial |
 | [navegacion](../cypress/e2e/navegacion/perfil.cy.js) | PER-02 | navega a todas las secciones desde el menú |
 | [navegacion](../cypress/e2e/navegacion/perfil.cy.js) | PER-05 | vuelve a la portada del portfolio |
 | [entrada](../cypress/e2e/entrada/contenido-perfil.cy.js) | PER-03 | ofrece destinos profesionales correctos y seguros |
@@ -58,7 +60,7 @@ Comando: `npm run test:tanda1`.
 | [personaje](../cypress/e2e/personaje/smoke-reino.cy.js) | MUN-02 | invoca la montura desde la plaza |
 | [personaje](../cypress/e2e/personaje/smoke-reino.cy.js) | TEC-13 | I abre y cierra la mochila y devuelve el foco al mundo |
 
-### Tanda 2 · 44 casos
+### Tanda 2 · 46 casos
 
 Comando: `npm run test:tanda2`.
 
@@ -102,12 +104,14 @@ Comando: `npm run test:tanda2`.
 | [personaje](../cypress/e2e/personaje/camara.cy.js) | CAM-02 | el zoom no atraviesa su límite cercano |
 | [personaje](../cypress/e2e/personaje/camara.cy.js) | CAM-03 | el zoom respeta su límite lejano |
 | [personaje](../cypress/e2e/personaje/camara.cy.js) | CAM-04 | arrastrar el mundo cambia su orientación |
+| [personaje](../cypress/e2e/personaje/camara.cy.js) | CAM-05 | cambia la orientación de la cámara mediante un botón |
 | [personaje](../cypress/e2e/personaje/movimiento.cy.js) | INP-01 | las flechas también desplazan al personaje |
 | [personaje](../cypress/e2e/personaje/movimiento.cy.js) | INP-02 | soltar la tecla detiene el desplazamiento |
 | [personaje](../cypress/e2e/personaje/movimiento.cy.js) | INP-03 | perder el foco de la ventana libera las teclas de movimiento |
 | [personaje](../cypress/e2e/personaje/movimiento.cy.js) | INP-04 | cerrar un diálogo no reanuda una tecla que se mantenía pulsada |
 | [personaje](../cypress/e2e/personaje/movimiento.cy.js) | INP-05 | arrastrar y soltar el joystick mueve y detiene al personaje |
 | [personaje](../cypress/e2e/personaje/movimiento.cy.js) | INP-06 | perder el foco durante el joystick no deja movimiento atascado |
+| [personaje](../cypress/e2e/personaje/movimiento.cy.js) | INP-07 | avanza con un toque sin arrastrar el joystick |
 
 ### Tanda 3 · 43 casos
 
@@ -156,13 +160,13 @@ Comando: `npm run test:tanda3`.
 | [accesibilidad](../cypress/e2e/accesibilidad/reino.cy.js) | AXE-07 | diálogo de contacto |
 | [accesibilidad](../cypress/e2e/accesibilidad/reino.cy.js) | AXE-08 | currículum del reino |
 | [accesibilidad](../cypress/e2e/accesibilidad/lectura.cy.js) | LEC-01 | el perfil cabe en una pantalla de 320 píxeles |
-| [accesibilidad](../cypress/e2e/accesibilidad/lectura.cy.js) | LEC-02 | la ficha del proyecto cabe en 390 píxeles |
+| [accesibilidad](../cypress/e2e/accesibilidad/lectura.cy.js) | LEC-02 | la ficha del proyecto cabe en 390 píxeles y en 320 con ampliación de texto al 200 % |
 | [accesibilidad](../cypress/e2e/accesibilidad/lectura.cy.js) | LEC-03 | la mochila se abre en móvil sin desbordamiento y ofrece un cierre amplio |
 
 
 ## Criterio de salida
 
-Los 128 casos deben ejecutarse sin omisiones ni fallos para declarar la regresión aprobada. Los tests del motor viven en el repositorio del sitio y no se incluyen en este contador. Un fallo de axe o funcional impide aprobar la regresión aunque el resto pase. Documentar navegador, fecha, versión del sitio, resultados y defectos.
+La regresión se aprueba con los 132 casos ejecutados y aprobados. Los tests del motor viven en el repositorio del sitio. El informe recoge navegador, fecha, versión del sitio y resultados.
 
 ## Revisión manual complementaria
 
