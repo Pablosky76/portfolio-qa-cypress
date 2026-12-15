@@ -35,6 +35,8 @@ const realmPaths = [
   '/vendor/THREE-LICENSE.txt'
 ];
 const districtPaths = [
+  '/legal.html',
+  '/game-storage.js',
   '/archivo-1380.webp',
   '/distrito-960.webp',
   '/distrito.webp',
@@ -75,7 +77,7 @@ const districtPaths = [
 ];
 // Cloudflare añade identificadores por petición; el resto del HTML se conserva.
 function stableBytes(path, bytes) {
-  if (!['/', '/perfil.html', '/proyecto.html'].includes(path)) return bytes;
+  if (!['/', '/perfil.html', '/proyecto.html', '/legal.html'].includes(path)) return bytes;
   return Buffer.from(bytes.toString('utf8')
     .replace(/(window\.__CF\$cv\$params=\{r:')[a-f0-9]+(',t:')[A-Za-z0-9+/=]+('\})/g, '$1<ray>$2<time>$3')
     .replace(/(\/cdn-cgi\/challenge-platform\/scripts\/jsd\/main\.js\?ray=)[a-f0-9]+/g, '$1<ray>'));

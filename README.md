@@ -1,6 +1,6 @@
 # Portfolio QA · Cypress
 
-132 casos para el portfolio 3D de Pablo Gutiérrez Mata, organizados en tres tandas. La revisión AURA cubre el recorrido profesional y el mundo interactivo en el código local del rediseño. Los informes enlazados en el portfolio documentan la referencia publicada de 128 casos. [Portfolio publicado](https://portfolio-3d-9mtr.vercel.app).
+134 casos para el portfolio 3D de Pablo Gutiérrez Mata, organizados en tres tandas. La revisión AURA cubre el recorrido profesional y el mundo interactivo en el código local del rediseño. Los informes enlazados en el portfolio documentan la referencia publicada de 128 casos. [Portfolio publicado](https://portfolio-3d-9mtr.vercel.app).
 
 ## Las tres tandas
 
@@ -8,9 +8,9 @@
 | --- | ---: | --- | --- |
 | 1 | 43 | Entrada, perfil, CV, personaje, cámara, salto, castillo y ajustes | Cypress y reporte Mochawesome |
 | 2 | 46 | Teclado, foco, mapa, pantallas, cámara, movimiento y contacto | Testing Library y eventos nativos con cypress-real-events |
-| 3 | 43 | Visitas guardadas, errores de carga y accesibilidad | cypress-axe y axe-core |
+| 3 | 45 | Visitas guardadas, errores de carga y accesibilidad | cypress-axe y axe-core |
 
-La batería contiene 132 escenarios distintos, ocho de ellos seleccionados para smoke. Los 24 archivos se agrupan en cinco áreas. Las tandas son grupos de ejecución independientes de las carpetas. Consulta el [plan e inventario](docs/plan-de-pruebas.md) y el historial de [resultados](docs/resultados.md).
+La batería contiene 134 escenarios distintos, ocho de ellos seleccionados para smoke. Los 24 archivos se agrupan en cinco áreas. Las tandas son grupos de ejecución independientes de las carpetas. Consulta el [plan e inventario](docs/plan-de-pruebas.md) y el historial de [resultados](docs/resultados.md).
 
 ## Organización por áreas
 
@@ -19,7 +19,7 @@ La batería contiene 132 escenarios distintos, ocho de ellos seleccionados para 
 | `entrada/` | Bienvenida, contenido profesional, CV, pantallas y contacto | 14 | `npm run test:area:entrada` |
 | `navegacion/` | Menús, paneles, castillo, mapa y foco del teclado | 35 | `npm run test:area:navegacion` |
 | `personaje/` | Acciones, cámara, movimiento, controles y preferencias | 40 | `npm run test:area:personaje` |
-| `persistencia/` | Visitas guardadas y recuperación ante fallos | 27 | `npm run test:area:persistencia` |
+| `persistencia/` | Visitas guardadas y recuperación ante fallos | 29 | `npm run test:area:persistencia` |
 | `accesibilidad/` | Auditorías automáticas con axe | 16 | `npm run test:area:accesibilidad` |
 
 Los comandos por categoría seleccionan archivos completos. Algunos incluyen casos smoke de otras categorías al compartir archivo. `test:area:entrada` reúne toda el área de entrada.
@@ -37,7 +37,7 @@ npm run test:tanda3
 npm run cy:open
 ```
 
-`npm test` ejecuta los 132 casos. Las tandas ejecutan 43, 46 y 43, respectivamente. `npm run test:mapa`, `npm run test:persistencia` y `npm run test:accesibilidad` ejecutan categorías concretas. `test:smoke` selecciona ocho casos esenciales de perfil y reino. `test:realm` selecciona los archivos de paneles e interacciones del reino.
+`npm test` ejecuta los 134 casos. Las tandas ejecutan 43, 46 y 45, respectivamente. `npm run test:mapa`, `npm run test:persistencia` y `npm run test:accesibilidad` ejecutan categorías concretas. `test:smoke` selecciona ocho casos esenciales de perfil y reino. `test:realm` selecciona los archivos de paneles e interacciones del reino.
 
 Para otro despliegue compatible: `CYPRESS_BASE_URL=https://tu-despliegue.example npm test`. Si ejecutas desde una aplicación basada en Electron: `env -u ELECTRON_RUN_AS_NODE npm test`.
 

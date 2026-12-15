@@ -1,4 +1,4 @@
-# Plan de pruebas · 132 casos
+# Plan de pruebas · 134 casos
 
 Archivo de la Alianza. Inventario actualizado el 9 de diciembre de 2026.
 
@@ -6,7 +6,7 @@ Archivo de la Alianza. Inventario actualizado el 9 de diciembre de 2026.
 
 Prioridad alta: acceso al portfolio y CV, recuperación frente a fallos, conservación de visitas, controles utilizables y accesibilidad. Prioridad media: cámara, montura, mapa y preferencias. Los casos del mundo verifican estados observables y movimiento, sin certificar toda la física o el render.
 
-Los archivos se agrupan en entrada, navegación, personaje, persistencia y accesibilidad. Las categorías de las tablas conservan los nombres de los comandos específicos. Las tandas contienen 43, 46 y 43 casos.
+Los archivos se agrupan en entrada, navegación, personaje, persistencia y accesibilidad. Las categorías de las tablas conservan los nombres de los comandos específicos. Las tandas contienen 43, 46 y 45 casos.
 
 ## Inventario por tanda
 
@@ -113,7 +113,7 @@ Comando: `npm run test:tanda2`.
 | [personaje](../cypress/e2e/personaje/movimiento.cy.js) | INP-06 | perder el foco durante el joystick no deja movimiento atascado |
 | [personaje](../cypress/e2e/personaje/movimiento.cy.js) | INP-07 | avanza con un toque sin arrastrar el joystick |
 
-### Tanda 3 · 43 casos
+### Tanda 3 · 45 casos
 
 Comando: `npm run test:tanda3`.
 
@@ -136,6 +136,8 @@ Comando: `npm run test:tanda3`.
 | [persistencia](../cypress/e2e/persistencia/almacenamiento.cy.js) | DAT-03 | descarta crónicas desconocidas y duplicadas de una visita |
 | [persistencia](../cypress/e2e/persistencia/almacenamiento.cy.js) | DAT-04 | limita las coordenadas y el zoom de una visita fuera de rango |
 | [persistencia](../cypress/e2e/persistencia/almacenamiento.cy.js) | DAT-05 | ignora preferencias guardadas con una estructura incorrecta |
+| [persistencia](../cypress/e2e/persistencia/almacenamiento.cy.js) | PRV-01 | acceso a las políticas y juego sin guardado |
+| [persistencia](../cypress/e2e/persistencia/almacenamiento.cy.js) | PRV-02 | borrado selectivo y desactivación del guardado |
 | [persistencia](../cypress/e2e/persistencia/fallos.cy.js) | REC-01 | ignora una visita con JSON corrupto |
 | [persistencia](../cypress/e2e/persistencia/fallos.cy.js) | REC-02 | ignora una versión de visita no compatible |
 | [persistencia](../cypress/e2e/persistencia/fallos.cy.js) | REC-03 | rechaza posiciones de visita que no son números |
@@ -166,7 +168,7 @@ Comando: `npm run test:tanda3`.
 
 ## Criterio de salida
 
-La regresión se aprueba con los 132 casos ejecutados y aprobados. Los tests del motor viven en el repositorio del sitio. El informe recoge navegador, fecha, versión del sitio y resultados.
+La regresión se aprueba con los 134 casos ejecutados y aprobados. Los tests del motor viven en el repositorio del sitio. El informe recoge navegador, fecha, versión del sitio y resultados.
 
 ## Revisión manual complementaria
 

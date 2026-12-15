@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);}
 const files=walk('cypress/e2e').filter(p=>p.endsWith('.cy.js'));
 const ids=p=>[...fs.readFileSync(p,'utf8').matchAll(/\bit\('([^ ]+) ·/g)].map(m=>m[1]);
-const all=files.flatMap(ids);assert.equal(all.length,132);assert.equal(new Set(all).size,all.length);
+const all=files.flatMap(ids);assert.equal(all.length,134);assert.equal(new Set(all).size,all.length);
 const scripts=require('../package.json').scripts;
 const specs=name=>scripts[name].match(/--spec '([^']+)'/)[1].split(',');
 const smoke=specs('test:smoke');assert.equal(smoke.flatMap(ids).length,8);

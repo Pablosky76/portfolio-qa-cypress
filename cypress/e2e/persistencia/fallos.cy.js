@@ -13,6 +13,7 @@ describe('Recuperación · datos inválidos y recursos no disponibles', () => {
 
   it('REC-01 · ignora una visita con JSON corrupto', () => {
     cy.visit('/', { onBeforeLoad(ventana) {
+      ventana.localStorage.setItem('pablo-save-enabled-v1', 'yes');
       ventana.localStorage.setItem('pablo-realm-visit-v1', '{roto');
     } });
     cy.get('#restart-visit').should('not.be.visible');
@@ -21,6 +22,7 @@ describe('Recuperación · datos inválidos y recursos no disponibles', () => {
 
   it('REC-02 · ignora una versión de visita no compatible', () => {
     cy.visit('/', { onBeforeLoad(ventana) {
+      ventana.localStorage.setItem('pablo-save-enabled-v1', 'yes');
       ventana.localStorage.setItem('pablo-realm-visit-v1', JSON.stringify({ version: 99, x: 2, z: 9 }));
     } });
     cy.get('#restart-visit').should('not.be.visible');
@@ -29,6 +31,7 @@ describe('Recuperación · datos inválidos y recursos no disponibles', () => {
 
   it('REC-03 · rechaza posiciones de visita que no son números', () => {
     cy.visit('/', { onBeforeLoad(ventana) {
+      ventana.localStorage.setItem('pablo-save-enabled-v1', 'yes');
       ventana.localStorage.setItem('pablo-realm-visit-v1', JSON.stringify({ version: 1, x: 'error', z: 9 }));
     } });
     cy.get('#restart-visit').should('not.be.visible');
@@ -37,6 +40,7 @@ describe('Recuperación · datos inválidos y recursos no disponibles', () => {
 
   it('REC-04 · recupera valores por defecto si las preferencias están corruptas', () => {
     cy.visit('/', { onBeforeLoad(ventana) {
+      ventana.localStorage.setItem('pablo-save-enabled-v1', 'yes');
       ventana.localStorage.setItem('pablo-realm-preferences', '{roto');
     } });
     cy.get('#entry-realm').click();
@@ -48,6 +52,7 @@ describe('Recuperación · datos inválidos y recursos no disponibles', () => {
 
   it('REC-05 · limita el volumen e ignora opciones guardadas desconocidas', () => {
     cy.visit('/', { onBeforeLoad(ventana) {
+      ventana.localStorage.setItem('pablo-save-enabled-v1', 'yes');
       ventana.localStorage.setItem('pablo-realm-preferences', JSON.stringify({ volume: 5, motion: 'error', quality: 'error', music: false }));
     } });
     cy.get('#entry-realm').click();
@@ -96,6 +101,7 @@ describe('Recuperación · datos inválidos y recursos no disponibles', () => {
     cy.get('#entry-realm').click();
     cy.get('#controls-dialog', { timeout: 60000 }).should('be.visible');
     cy.get('#music-enabled').uncheck();
+    cy.get('#motion-choice').select('reduced');
     cy.get('#controls-confirm').click();
     cy.get('@interior.all').should('have.length', 0);
     cy.get('#marker').click();
