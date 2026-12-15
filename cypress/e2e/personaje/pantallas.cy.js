@@ -85,6 +85,10 @@ describe('Pantallas · mundo en móvil y cambios de tamaño', () => {
   });
 
   it('MOV-08 · la puerta permite regresar a la plaza en móvil', () => {
+    cy.get('#controls-action').click();
+    cy.get('#save-game').should('not.be.checked').check();
+    cy.get('#controls-confirm').scrollIntoView().click();
+    cy.get('#controls-dialog').should('not.be.visible');
     cy.get('#marker').click();
     cy.get('body').should('have.class', 'inside');
     cy.findByRole('button', { name: 'Salir a la plaza · Puerta del castillo' }).click();
