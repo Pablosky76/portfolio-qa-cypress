@@ -60,3 +60,7 @@ La primera comparación de huellas también falló: Cloudflare añade identifica
 ## MOV-05 / AXE-12 · cabecera móvil sobre el mapa
 
 Al destacar el acceso al proyecto QA, la primera regresión completa en Vercel terminó con 126/128 aprobados. Los dos casos fallaron al pulsar el mapa: las zonas vacías de la navegación y de su cabecera interceptaban el clic. Se limitó la captura de pulsaciones a los enlaces y botones de la cabecera móvil, manteniendo operativos el acceso de testing y los controles del juego. Los 12 casos de pantallas y otros estados aprobaron en la comprobación local posterior; se conserva la exigencia de interacción real, sin force ni excepciones ignoradas. La regresión final contra la publicación corregida se registra en resultados.md.
+
+## MOV-08 · guardado voluntario en diciembre
+
+El [15/12/2026](https://github.com/Pablosky76/portfolio-qa-cypress/actions/runs/49661069993/job/152961199953) el clic en el castillo funcionaba. Al regresar a la portada faltaba «Continuar partida» porque la prueba no había solicitado guardar el progreso. La [corrección de la prueba](https://github.com/Pablosky76/portfolio-qa-cypress/commit/cf7c52fe84db474860cad729c9fa196ae0b47fd4) activó el guardado y conservó la aserción. La [repetición de la tanda 2](https://github.com/Pablosky76/portfolio-qa-cypress/actions/runs/49665476453/job/152976930783) pasó de 45 a 46 aprobados sobre los mismos 96 recursos. La regresión del 17/12 incluye la corrección.

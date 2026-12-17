@@ -22,6 +22,12 @@ const folioPaths = [
   '/fonts/instrument-serif-italic.woff2',
   '/fonts/OFL-Instrument-Serif.txt'
 ];
+const evidencePaths = [
+  '/evidencias/cypress-mov08-15.png',
+  '/evidencias/mochawesome-mov08-17.png',
+  '/evidencias/github-actions-17.png',
+  '/evidencias/evidencia-mov08.json'
+];
 const realmPaths = [
   '/realm-district.js',
   '/realm-light.js',
@@ -107,6 +113,9 @@ async function collect(base, fetchResource = fetch) {
   let worldUsesLabelPlacement = false;
   for (const path of [...paths.slice(1), ...variants]) {
     const bytes = await read(path);
+    if (path === '/proyecto.html' && bytes.includes('id="evidencias"')) {
+      for (const asset of evidencePaths) resources.push({path: asset, sha256: hash(await read(asset))});
+    }
     if (path === '/app.js') {
       illustrated = bytes.includes('./realm-map.js');
       worldUsesNewModules = bytes.includes('./realm-district.js');

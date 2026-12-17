@@ -87,3 +87,15 @@ test('el mapa y las mallas del distrito forman parte de la versión publicada', 
     assert.ok(files.some(({path}) => path === resource), resource);
   assert.notEqual(fingerprint(files), fingerprint(await snapshot('b')));
 });
+
+test('las capturas y el resumen forman parte de la huella de la ficha con evidencias', async () => {
+  const snapshot = (html, image) => collect('https://example.invalid', async ({pathname}) => ({
+    ok: true, arrayBuffer: async () => Buffer.from(pathname === '/proyecto.html' ? html :
+      pathname === '/evidencias/github-actions-17.png' ? image : pathname)
+  }));
+  const section = '<section id="evidencias">';
+  const initial = await snapshot(section, 'original');
+  assert.equal(initial.filter(file => file.path.startsWith('/evidencias/')).length, 4);
+  assert.notEqual(fingerprint(initial), fingerprint(await snapshot(section, 'actualizada')));
+  assert.equal((await snapshot('', '')).length, initial.length - 4);
+});

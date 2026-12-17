@@ -1,6 +1,8 @@
 # Portfolio QA · Cypress
 
-134 casos para el portfolio 3D de Pablo Gutiérrez Mata, organizados en tres tandas. La revisión AURA cubre el recorrido profesional y el mundo interactivo en el código local del rediseño. Los informes enlazados en el portfolio documentan la referencia publicada de 128 casos. [Portfolio publicado](https://portfolio-3d-9mtr.vercel.app).
+La [regresión del 17/12/2026](https://github.com/Pablosky76/portfolio-qa-cypress/actions/runs/50035400420) registró 134 casos aprobados en Chrome para el sitio `d28055a` y QA `3b55e5f`. Los ocho de smoke están incluidos. [Portfolio publicado](https://portfolio-3d-9mtr.vercel.app).
+
+La rama `qa/portfolio-evidencias` comprueba la nueva portada y sus tres casos de estudio. Hasta publicar la web, usa `CYPRESS_BASE_URL=http://127.0.0.1:8766 npm run test:regresion` con la candidata servida en ese puerto. La ejecución anterior no valida estos cambios.
 
 ## Las tres tandas
 
