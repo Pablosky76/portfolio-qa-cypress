@@ -25,6 +25,9 @@ describe('Portada · información para selección', () => {
     cy.findByRole('link', { name: 'Ver caso de estudio' }).should(($link) => {
       expect($link[0].getBoundingClientRect().bottom).to.be.at.most(664);
     }).click();
+    cy.findByRole('link', {name: 'Regresión de Cypress del 17/12/2026'})
+      .should('have.attr', 'href', 'https://github.com/Pablosky76/portfolio-qa-cypress/actions/runs/50035400420');
+    cy.get('.qa-metrics').should('contain', '134');
     cy.findByRole('link', {name: 'Ver incidencia MOV-08'}).click();
     cy.location('hash').should('eq', '#incidencia');
     cy.findByRole('link', {name: 'Ejecución del 24 de noviembre'})
