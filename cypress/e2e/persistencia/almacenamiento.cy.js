@@ -19,6 +19,9 @@ describe('Recuperación · almacenamiento limitado y datos antiguos', () => {
     cy.get('#entry-realm').click();
     cy.get('#controls-dialog', { timeout: 60000 }).should('be.visible');
     cy.get('#music-enabled').uncheck();
+    cy.get('#motion-choice').select('reduced');
+    cy.get('#save-game').check();
+    cy.get('#storage-status').should('contain', 'no permite guardar');
     cy.get('#controls-confirm').click();
     cy.get('#marker').click();
     cy.get('body').should('have.class', 'inside');
@@ -28,6 +31,7 @@ describe('Recuperación · almacenamiento limitado y datos antiguos', () => {
 
   it('DAT-03 · descarta crónicas desconocidas y duplicadas de una visita', () => {
     cy.visit('/', { onBeforeLoad(ventana) {
+      ventana.localStorage.setItem('pablo-save-enabled-v1', 'yes');
       ventana.localStorage.setItem('pablo-realm-visit-v1', JSON.stringify({ version: 1, x: 2.4, z: 9, discovered: ['about', 'about', 'desconocida'] }));
     } });
     cy.get('#entry-selection').should('be.visible').and('contain', '1 de 5 crónicas');
@@ -40,6 +44,7 @@ describe('Recuperación · almacenamiento limitado y datos antiguos', () => {
 
   it('DAT-04 · limita las coordenadas y el zoom de una visita fuera de rango', () => {
     cy.visit('/', { onBeforeLoad(ventana) {
+      ventana.localStorage.setItem('pablo-save-enabled-v1', 'yes');
       ventana.localStorage.setItem('pablo-realm-visit-v1', JSON.stringify({ version: 1, x: 9999, z: -9999, radius: 9999 }));
     } });
     cy.get('#entry-realm').click();
@@ -56,6 +61,7 @@ describe('Recuperación · almacenamiento limitado y datos antiguos', () => {
 
   it('DAT-05 · ignora preferencias guardadas con una estructura incorrecta', () => {
     cy.visit('/', { onBeforeLoad(ventana) {
+      ventana.localStorage.setItem('pablo-save-enabled-v1', 'yes');
       ventana.localStorage.setItem('pablo-realm-preferences', '["mobile", "full"]');
     } });
     cy.get('#entry-realm').click();
@@ -63,5 +69,45 @@ describe('Recuperación · almacenamiento limitado y datos antiguos', () => {
     cy.get('#motion-choice').should('have.value', 'system');
     cy.get('#quality-choice').should('have.value', 'auto');
     cy.get('#music-volume').should('have.value', '14');
+  });
+});
+
+describe('Privacidad del distrito', () => {
+  const keys = ['pablo-save-enabled-v1', 'pablo-realm-visit-v1', 'pablo-realm-preferences', 'pablo-inventory-item-v1'];
+  const checkEmpty = () => cy.window().should(win => {
+    for (const key of keys) expect(win.localStorage.getItem(key),key).to.eq(null);
+  });
+
+  it('PRV-01 · permite consultar las políticas y jugar sin persistencia', () => {
+    cy.visit('/');
+    cy.get('.legal-links a').should('have.length', 3);
+    cy.get('.legal-links a[href$="#cookies"]').click();
+    cy.get('#cookies').should('contain', 'Guardar en este navegador');
+    cy.visit('/');
+    cy.get('#entry-realm').click();
+    cy.get('#save-game',{timeout:60000}).should('not.be.checked');
+    cy.get('#music-enabled').uncheck();
+    cy.get('#controls-confirm').click();
+    cy.get('#theme-action').click();
+    checkEmpty();
+  });
+
+  it('PRV-02 · borra solo los datos del juego y evita que reaparezcan', () => {
+    cy.visit('/');
+    cy.get('#entry-realm').click();
+    cy.get('#save-game',{timeout:60000}).check();
+    cy.get('#music-enabled').uncheck();
+    cy.get('#controls-confirm').click();
+    cy.get('#theme-action').click();
+    cy.window().should(win => expect(win.localStorage.getItem(keys[1])).to.be.a('string'));
+    cy.window().then(win => win.localStorage.setItem('ajeno','intacto'));
+    cy.get('#controls-action').click();
+    cy.get('#erase-options summary').click();
+    cy.get('#erase-game').click();
+    cy.get('#save-game').should('not.be.checked');
+    cy.get('#controls-confirm').click();
+    cy.get('#theme-action').click();
+    checkEmpty();
+    cy.window().should(win => expect(win.localStorage.getItem('ajeno')).to.eq('intacto'));
   });
 });

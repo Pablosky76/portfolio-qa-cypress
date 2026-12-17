@@ -10,6 +10,7 @@ describe('Mundo 3D · personaje y cámara', () => {
     cy.get('#music-enabled').uncheck();
     cy.get('#quality-choice').select('fluid');
     cy.get('#motion-choice').select('reduced');
+    cy.get('#save-game').check();
     cy.get('#controls-confirm').click();
     cy.get('#controls-dialog').should('not.be.visible');
     cy.get('#realm-shell').should('be.visible');

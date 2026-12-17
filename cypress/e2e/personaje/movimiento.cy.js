@@ -8,6 +8,7 @@ describe('Movimiento · entradas y parada segura', () => {
     cy.get('#music-enabled').uncheck();
     cy.get('#quality-choice').select('fluid');
     cy.get('#motion-choice').select('reduced');
+    cy.get('#save-game').check();
     cy.get('#controls-confirm').click();
     cy.get('#controls-dialog').should('not.be.visible');
     cy.get('#realm-shell').should('be.visible');
@@ -200,6 +201,24 @@ describe('Movimiento · entradas y parada segura', () => {
         const visita = JSON.parse(actual.localStorage.getItem('pablo-realm-visit-v1'));
         expect(visita.savedAt).to.be.greaterThan(parado.savedAt);
         expect(Math.hypot(visita.x - parado.x, visita.z - parado.z)).to.be.lessThan(0.02);
+      });
+    });
+  });
+
+  it('INP-07 · avanza con un toque sin arrastrar el joystick', () => {
+    cy.viewport(390, 844);
+    cy.get('#controls-action').click();
+    cy.get('[data-layout=mobile]').click();
+    cy.get('#controls-confirm').click();
+
+    cy.window().should(ventana => {
+      expect(ventana.localStorage.getItem('pablo-realm-visit-v1')).not.to.be.null;
+    }).then(ventana => {
+      const inicio = JSON.parse(ventana.localStorage.getItem('pablo-realm-visit-v1'));
+      cy.findByRole('button', { name: 'Avanzar', exact: true }).click();
+      cy.window().should(actual => {
+        const visita = JSON.parse(actual.localStorage.getItem('pablo-realm-visit-v1'));
+        expect(Math.hypot(visita.x - inicio.x, visita.z - inicio.z)).to.be.greaterThan(0.2);
       });
     });
   });

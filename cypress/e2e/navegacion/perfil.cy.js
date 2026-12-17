@@ -4,6 +4,10 @@ describe('Navegación · menú y vuelta al inicio', () => {
   });
 
   it('PER-02 · navega a todas las secciones desde el menú', () => {
+    cy.get('nav[aria-label="Secciones del perfil"] a[href="#proyecto"]').click();
+    cy.location('hash').should('eq', '#proyecto');
+    cy.get('#proyecto a[href="proyecto.html"]').first().should('be.visible');
+
     cy.get('nav[aria-label="Secciones del perfil"] a[href="#experience"]').click();
     cy.location('hash').should('eq', '#experience');
     cy.get('#experience').should('be.visible');
@@ -26,7 +30,7 @@ describe('Navegación · menú y vuelta al inicio', () => {
   });
 
   it('PER-05 · vuelve a la portada del portfolio', () => {
-    cy.get('.world-link').click();
+    cy.findByRole('link', { name: 'Volver al inicio', exact: true }).click();
     cy.location('pathname').should('eq', '/');
     cy.get('#welcome').should('be.visible');
     cy.get('#entry-profile').should('be.visible');
