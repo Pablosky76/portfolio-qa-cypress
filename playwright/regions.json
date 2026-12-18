@@ -1,0 +1,8 @@
+[
+  ["V01","/",1280,800,".cover-actions"],
+  ["V02","/",390,844,".cover-actions"],
+  ["V03","/",320,780,".cover-project-actions"],
+  ["V04","/perfil.html",390,844,"section:has(#profile-title) .profile-ctas a[download]"],
+  ["V05","/proyecto.html",1280,800,".project-hero .profile-ctas"],
+  ["V06","/proyecto.html",390,844,".project-hero .profile-ctas"]
+]

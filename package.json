@@ -36,7 +36,13 @@
     "test:area:accesibilidad": "cypress run --browser chrome --spec 'cypress/e2e/accesibilidad/**/*.cy.js'",
     "test:regresion": "cypress run --browser chrome",
     "test:estructura": "node scripts/check-suite.cjs",
-    "test:infra": "node --test scripts/site-fingerprint.test.cjs"
+    "test:infra": "node --test scripts/*.test.cjs",
+    "test:pw": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:visual": "playwright test --project=visual",
+    "typecheck": "tsc --noEmit",
+    "candidate": "node scripts/candidate.cjs",
+    "perf": "node performance/capture.cjs",
+    "audit:results": "node scripts/inventory.cjs"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",
