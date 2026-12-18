@@ -187,6 +187,17 @@ describe('Movimiento · entradas y parada segura', () => {
       });
     });
     cy.window().trigger('blur');
+    // La captura sigue viva. Soltar antes de comprobarlo ocultaría la regresión.
+    cy.get('#joystick-pad').realMouseMove(0, -32, { position: 'center', keepMouseDownButton: 'left' });
+    cy.get('#joystick-thumb').should(thumb => {
+      const centre = el => {
+        const rect = el.getBoundingClientRect();
+        return [rect.left + rect.width / 2, rect.top + rect.height / 2];
+      };
+      const [x,z] = centre(thumb[0]);
+      const [cx,cz] = centre(thumb[0].closest('#joystick-pad'));
+      expect(Math.hypot(x-cx,z-cz)).to.be.lessThan(2);
+    });
     cy.get('#joystick-pad').realMouseUp();
     // Dejamos que termine la inercia y comparamos dos guardados posteriores.
     cy.then(() => Date.now()).then((parada) => {

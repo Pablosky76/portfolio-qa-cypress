@@ -8,7 +8,7 @@ describe('Lectura · pantallas estrechas y controles', () => {
     });
   });
 
-  it('LEC-02 · la ficha del proyecto cabe en 390 píxeles', () => {
+  it('LEC-02 · la ficha del proyecto cabe en 390 píxeles y en 320 con ampliación de texto al 200 %', () => {
     cy.viewport(390, 780);
     cy.visit('/proyecto.html');
     cy.findByRole('heading', { level: 1, name: 'El Archivo de la Alianza' }).should('be.visible');

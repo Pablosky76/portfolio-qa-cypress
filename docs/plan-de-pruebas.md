@@ -136,8 +136,8 @@ Comando: `npm run test:tanda3`.
 | [persistencia](../cypress/e2e/persistencia/almacenamiento.cy.js) | DAT-03 | descarta crónicas desconocidas y duplicadas de una visita |
 | [persistencia](../cypress/e2e/persistencia/almacenamiento.cy.js) | DAT-04 | limita las coordenadas y el zoom de una visita fuera de rango |
 | [persistencia](../cypress/e2e/persistencia/almacenamiento.cy.js) | DAT-05 | ignora preferencias guardadas con una estructura incorrecta |
-| [persistencia](../cypress/e2e/persistencia/almacenamiento.cy.js) | PRV-01 | acceso a las políticas y juego sin guardado |
-| [persistencia](../cypress/e2e/persistencia/almacenamiento.cy.js) | PRV-02 | borrado selectivo y desactivación del guardado |
+| [persistencia](../cypress/e2e/persistencia/almacenamiento.cy.js) | PRV-01 | permite consultar las políticas y jugar sin persistencia |
+| [persistencia](../cypress/e2e/persistencia/almacenamiento.cy.js) | PRV-02 | borra solo los datos del juego y evita que reaparezcan |
 | [persistencia](../cypress/e2e/persistencia/fallos.cy.js) | REC-01 | ignora una visita con JSON corrupto |
 | [persistencia](../cypress/e2e/persistencia/fallos.cy.js) | REC-02 | ignora una versión de visita no compatible |
 | [persistencia](../cypress/e2e/persistencia/fallos.cy.js) | REC-03 | rechaza posiciones de visita que no son números |

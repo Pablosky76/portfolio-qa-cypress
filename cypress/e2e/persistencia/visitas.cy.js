@@ -29,8 +29,11 @@ describe('Persistencia · continuar la visita y preferencias', () => {
   });
 
   it('VIS-02 · conserva la vuelta al día después de recargar', () => {
+    const night = win => JSON.parse(win.localStorage.getItem('pablo-realm-visit-v1')).night;
     cy.get('#theme-action').click();
+    cy.window().should(win => expect(night(win)).to.eq(true));
     cy.get('#theme-action').click();
+    cy.window().should(win => expect(night(win)).to.eq(false));
     cy.reload();
     cy.get('#entry-selection').should('be.visible').and('contain', 'Continúa tu visita');
     cy.findByRole('button', { name: 'Continuar partida' }).click();
@@ -116,10 +119,14 @@ describe('Persistencia · continuar la visita y preferencias', () => {
   });
 
   it('VIS-09 · conserva la calidad automática', () => {
+    const storedQuality = win => JSON.parse(win.localStorage.getItem('pablo-realm-preferences')).quality;
+    cy.window().should(win => expect(storedQuality(win)).to.eq('fluid'));
     cy.get('#controls-action').click();
     cy.get('#quality-choice').select('auto');
     cy.get('#controls-confirm').click();
+    cy.window().should(win => expect(storedQuality(win)).to.eq('auto'));
     cy.reload();
+    cy.window().should(win => expect(storedQuality(win)).to.eq('auto'));
     cy.get('#entry-realm').click();
     cy.get('#controls-dialog', { timeout: 60000 }).should('be.visible');
     cy.get('#quality-choice').should('have.value', 'auto');
