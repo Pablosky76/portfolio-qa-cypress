@@ -10,6 +10,6 @@ export default defineConfig({
   snapshotPathTemplate:'{testDir}/baseline/{platform}-{projectName}/{arg}{ext}',
   reporter:[['line'],['json',{outputFile:'qa-evidence/pw.json'}]],
   use:{baseURL, locale:'es-ES',timezoneId:'Europe/Madrid',colorScheme:'light',
-    reducedMotion:'reduce', deviceScaleFactor:1, screenshot:'only-on-failure', trace:'off'},
+    contextOptions:{reducedMotion:'reduce'}, deviceScaleFactor:1, screenshot:'only-on-failure', trace:'off'},
   projects:[...functional, {name:'visual',testMatch:'**/visual.spec.ts',use:{browserName:'chromium'}}],
 });
