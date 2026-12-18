@@ -18,7 +18,8 @@ async function verify(base,ref,phase,meta){
   for(const file of files){
     const path=file==='dist/index.html'?'/':file.slice(4);
     const expected=hash(fs.readFileSync(repo+'/'+file));
-    const res=await fetch(new URL(path,base),{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});
+    const route=path.replace(/\.html$/, '');
+    const res=await fetch(new URL(route,base),{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});
     assert.equal(res.status,200,path);
     const sha256=hash(Buffer.from(await res.arrayBuffer()));
     assert.equal(sha256,expected,path);
@@ -31,12 +32,18 @@ async function verify(base,ref,phase,meta){
 
 async function main(stage){
   assert.ok(Object.hasOwn(stages,stage),'Usar smoke, full, browsers o visual');
+  if(stage==='visual') assert.equal(process.platform,'darwin','Baselines aprobadas solo para macOS');
   const ref=process.env.SITE_COMMIT || git(repo,'rev-parse','HEAD');
   assert.match(ref,/^[0-9a-f]{40}$/);
   assert.equal(git('.','status','--porcelain','--','cypress','playwright','scripts','playwright.config.ts','package.json','package-lock.json'),'','Cambios locales en QA');
   const meta={stage,qa:git('.','rev-parse','HEAD'),site:ref,tree:git(repo,'rev-parse',ref+':dist'),
     runner:git(repo,'rev-parse','HEAD'),platform:process.platform,arch:process.arch,node:process.version,
     started:new Date().toISOString(),run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT};
+  if(stage==='full'||stage==='smoke'){
+    const chrome=process.env.CHROME_BIN || (process.platform==='darwin'?
+      '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':'google-chrome');
+    meta.chrome=execFileSync(chrome,['--version'],{encoding:'utf8'}).trim();
+  }
   fs.mkdirSync('qa-evidence',{recursive:true});
   const server=spawn(process.execPath,['scripts/serve-local.mjs','0'],{cwd:repo,stdio:['ignore','pipe','inherit']});
   try{
@@ -45,6 +52,8 @@ async function main(stage){
       server.once('exit',()=>fail(Error('No arrancó el servidor')));
     });
     const before=await verify(base,ref,'before',meta);
+    if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,'fingerprint='+before+'\n');
+    if(process.env.EXPECTED_SITE_FINGERPRINT)assert.equal(before,process.env.EXPECTED_SITE_FINGERPRINT);
     console.log(JSON.stringify({...meta,fingerprint:before}));
     const report='cypress/reports/html/index.json';
     const cy=stage==='full'||stage==='smoke';
