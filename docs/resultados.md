@@ -1,5 +1,9 @@
 # Resultados de validación
 
+## Candidata local del 18/12/2026
+
+[Auditoría previa al refuerzo de fase 5](fase5/auditoria.md). Se identificaron 134 resultados aprobados en Chrome. No se transfieren a otras versiones de web o QA.
+
 ## Regresión de Chrome del 17/12/2026
 
 [GitHub Actions, ejecución 17](https://github.com/Pablosky76/portfolio-qa-cypress/actions/runs/50035400420) sobre la web `d28055a` y QA `3b55e5f`. Los informes Mochawesome de las tres tandas acreditan 43, 46 y 45 casos aprobados. Son 134 identificadores distintos, incluidos los ocho de smoke. La [tanda 2](https://github.com/Pablosky76/portfolio-qa-cypress/actions/runs/50035400420/job/154244897988) contiene MOV-08. La prueba simula una ventana móvil. Los 128 casos de noviembre son una referencia histórica. La portada de la fase 3 queda fuera de esta ejecución.

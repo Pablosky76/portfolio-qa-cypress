@@ -19,7 +19,8 @@ async function capture(){
       server.stdout.once('data',d=>ok(d.toString().trim().split(' ').pop()));
       server.once('exit',()=>fail(Error('Servidor local no disponible')));
     });
-    const viewport={width:1280,height:720};
+    const viewport={width:Number(process.env.WIDTH||1280),height:Number(process.env.HEIGHT||720)};
+    if(!Object.values(viewport).every(v=>Number.isInteger(v)&&v>0))throw Error('Viewport no válido');
     browser=await chromium.launch({channel:'chrome',headless:!process.env.HEADED});
     const page=await browser.newPage({viewport,deviceScaleFactor:1,locale:'es-ES'});
     const errors=[];

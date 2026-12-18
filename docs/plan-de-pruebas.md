@@ -1,6 +1,6 @@
 # Plan de pruebas · 134 casos
 
-Archivo de la Alianza. Inventario actualizado el 9 de diciembre de 2026.
+Archivo de la Alianza. Inventario auditado el 18 de diciembre de 2026. [Criterios y riesgos](fase5/riesgos.md).
 
 ## Riesgos y alcance
 

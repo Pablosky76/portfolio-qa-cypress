@@ -1,8 +1,15 @@
 # Portfolio QA · Cypress
 
-La [regresión del 17/12/2026](https://github.com/Pablosky76/portfolio-qa-cypress/actions/runs/50035400420) registró 134 casos aprobados en Chrome para el sitio `d28055a` y QA `3b55e5f`. Los ocho de smoke están incluidos. [Portfolio publicado](https://portfolio-3d-9mtr.vercel.app).
+## Fase 5 · Riesgos y evidencias
 
-La rama `qa/portfolio-evidencias` comprueba la nueva portada y sus tres casos de estudio. Hasta publicar la web, usa `CYPRESS_BASE_URL=http://127.0.0.1:8766 npm run test:regresion` con la candidata servida en ese puerto. La ejecución anterior no valida estos cambios.
+El 18/12/2026 se cruzaron **134 escenarios de Cypress, 134 ejecutados y 134 aprobados** en Chrome local sobre web `0e193ed` y QA `37b8dda`. Los ocho de smoke ya están incluidos. El resultado corresponde a la revisión anterior a las nuevas aserciones. La [regresión pública del día 17](https://github.com/Pablosky76/portfolio-qa-cypress/actions/runs/50035400420) pertenece a otra versión.
+
+- [Auditoría y limitaciones](docs/fase5/auditoria.md) · [134 resultados por ID](docs/fase5/inventario.md)
+- [Decisión para los 65 candidatos](docs/fase5/riesgos.md)
+- [Repetir Cypress y Playwright, controlar referencias y verificar la versión](docs/fase5/reproduccion.md)
+- [Medición exploratoria y protocolo de rendimiento](docs/fase5/rendimiento.md)
+
+Cypress cubre los recorridos principales. Playwright con TypeScript se incorpora para compatibilidad entre navegadores y seis comparaciones visuales de interfaz. Las aprobaciones de la fase 5 requieren revisar sus informes específicos.
 
 ## Las tres tandas
 

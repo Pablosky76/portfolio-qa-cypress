@@ -1,0 +1,33 @@
+{
+  "qa": "37b8dda4ca71077b7ef4ccd67297760a5cd80810",
+  "site": "0e193ed0f6c3f4505e88cc28552ad945294355ec",
+  "before": "2026-12-18T21:57:37.250Z",
+  "after": "2026-12-18T22:02:13.273Z",
+  "fingerprint": "774801cf087b7efc4a7b1be8d0cbb274d30acda87b805e7408a261118ce30436",
+  "resources": 100,
+  "reportSha256": "c90bad2e9db159195fcf42cd5ed05c4401022be2be021b6afdee60d34cf3948d",
+  "environment": {
+    "browser": "Chrome 159 headless",
+    "cypress": "15.21.2",
+    "node": "22.17.0",
+    "os": "macOS arm64",
+    "retries": 0
+  },
+  "stats": {
+    "suites": 24,
+    "tests": 134,
+    "passes": 134,
+    "pending": 0,
+    "failures": 0,
+    "testsRegistered": 134,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false,
+    "start": "2026-12-18T21:57:46.695Z",
+    "end": "2026-12-18T22:02:11.668Z",
+    "duration": 264973
+  }
+}

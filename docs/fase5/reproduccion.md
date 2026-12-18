@@ -1,0 +1,47 @@
+# Reproducir la fase 5
+
+Usar Node 22, Chrome y dos copias limpias en directorios hermanos. Definir PORTFOLIO_DIR si el repositorio del sitio no se llama portfolio-3d. Cypress sigue siendo el ejecutor principal. Playwright Test 1.62.1 se usa con TypeScript para diferencias entre Chromium, Firefox y WebKit, y para recortes estáticos. No requiere instalar navegadores para ejecutar Cypress.
+
+## Reconstruir la auditoría histórica
+
+Desde QA `37b8dda` y la web `0e193ed`, conservar el JSON original de Mochawesome. Para repetir el cruce, usar una copia desechable del código de QA histórico e incorporar en ella únicamente `scripts/inventory.cjs` de la fase 5 y TypeScript 5.9.3. Ejecutar `node scripts/inventory.cjs ruta/al/index.json`. También admite tres JSON de tandas sin añadir el smoke. El título de LEC-02 cambió después de la medición. No mezclar con los archivos nuevos.
+
+## Ejecución actual
+
+```sh
+npm ci
+npm run test:estructura
+npm run test:infra
+npm run typecheck
+export SITE_COMMIT=0e193ed0f6c3f4505e88cc28552ad945294355ec
+npm run candidate -- smoke
+npm run candidate -- full
+npx playwright install --only-shell chromium firefox webkit
+npm run candidate -- browsers
+# Solo en macOS, con la versión de Chromium del lockfile
+npm run candidate -- visual
+```
+
+En Linux, añadir `--with-deps` a la instalación cuando falten bibliotecas. El servidor escucha en bucle local con puerto asignado por el sistema. Cada etapa exige la misma versión de dist que SITE_COMMIT, una copia limpia de los archivos usados y respuesta idéntica en cada ruta antes y después. Se resuelven las URL canónicas sin extensión. Una diferencia, un resultado ausente o un proceso fallido invalida la etapa.
+
+Conservar las carpetas qa-evidence y cypress/reports y las capturas entre ejecuciones locales antes de iniciar la siguiente, porque el reportero las reutiliza. En CI se usan espacios separados. El JSON de resultados permite distinguir aprobado, fallo, pendiente, omitido y ausente. El informe de Playwright incluye el proyecto y sus errores. Para repetir un caso, servir la candidata y ejecutar con CYPRESS_BASE_URL apuntando a su origen local. Ejemplos con el puerto 8766.
+
+```sh
+CYPRESS_BASE_URL=http://127.0.0.1:8766 npx cypress run --browser chrome --spec cypress/e2e/personaje/movimiento.cy.js
+CYPRESS_BASE_URL=http://127.0.0.1:8766 npx playwright test --project=webkit
+```
+
+## Decisiones de Playwright
+
+- Con JavaScript desactivado se comprueba la descarga del PDF, la navegación con fragmento y que el mundo no se solicita. El segundo flujo interrumpe el módulo del salón, navega fuera, vuelve y confirma la recuperación del JSON y un guardado posterior. Son dos escenarios en tres motores. WebKit automatizado no equivale a Safari en iOS.
+- Seis regiones de interfaz definidas en [regions.json](../../playwright/regions.json). Candidata inicial `0e193ed`, Chromium headless shell 151.0.7922.34, revisión 1234, macOS ARM64 27.2.1, es-ES, Europe/Madrid, tema claro, DPR 1, movimiento reducido, fuentes listas y animaciones desactivadas. Las referencias se inspeccionaron antes de almacenarlas. El nombre separa plataforma y proyecto. El runner macos-15 requiere revisar posibles diferencias de fuente o sistema con el Mac de origen.
+- No hay actualización automática. Ante un fallo comparar esperado, actual y diferencia en qa-evidence/pw-results. Confirmar diseño, SO, fuente y revisión del navegador antes de reemplazar solo la imagen afectada. Para una modificación aprobada localmente, usar `npx playwright test --project=visual -g V02 --update-snapshots=all` con el servidor correcto y revisar el diff en PR. Nunca regenerar en CI para hacer pasar un fallo.
+- No hay trazas ni vídeo por defecto. Los fallos conservan capturas. No publicar los artefactos privados sin revisar contenido.
+
+## CI y alcance
+
+En la PR de infraestructura contra la rama de evidencias, el flujo público comprueba la estructura, herramientas y tipos. En main se conserva smoke y regresión en tres lotes contra el sitio público, con huella de recursos antes y después. Una huella remota sin referencia de commit no permite atribuirla automáticamente a la candidata.
+
+El flujo privado ejecuta Node y smoke sobre el commit de QA fijado y el árbol indicado de la web. Después se separan regresión completa, navegadores y visual. El nombre de cada artefacto identifica etapa, entorno, dos commits, ejecución e intento. Cada etapa guarda las huellas, la revisión del runner y sus informes disponibles incluso si falla. Retención de 14 días. Guardar evidencia por separado para comparaciones posteriores.
+
+Un cambio en dist requiere actualizar SITE_COMMIT y volver a generar los informes. Un cambio de batería requiere actualizar QA_REF en el flujo privado. Revisar los SHA en la PR. No usar secretos de Vercel ni probar una URL privada desde la CI pública. La preparación excluye publicación y merge.
