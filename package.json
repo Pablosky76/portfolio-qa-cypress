@@ -37,6 +37,7 @@
     "test:regresion": "cypress run --browser chrome",
     "test:estructura": "node scripts/check-suite.cjs",
     "test:infra": "node --test scripts/*.test.cjs",
+    "test:firefox-home": "node --experimental-strip-types --test scripts/firefox-home.test.mjs",
     "test:pw": "playwright test --project=chromium --project=firefox --project=webkit",
     "test:pw:chromium": "playwright test --project=chromium",
     "test:pw:firefox": "playwright test --project=firefox",
