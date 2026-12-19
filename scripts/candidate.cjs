@@ -8,7 +8,8 @@ const {inventory,reconcile}=require('./inventory.cjs');
 const repo=process.env.PORTFOLIO_DIR || '../portfolio-3d';
 const git=(cwd,...args)=>execFileSync('git',args,{cwd,encoding:'utf8'}).trim();
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const stages={smoke:'test:smoke',full:'test:regresion',browsers:'test:pw',visual:'test:visual'};
+const stages={smoke:'test:smoke',full:'test:regresion',browsers:'test:pw',visual:'test:visual',
+  chromium:'test:pw:chromium',firefox:'test:pw:firefox',webkit:'test:pw:webkit'};
 
 async function verify(base,ref,phase,meta){
   assert.equal(git(repo,'rev-parse',ref+':dist'),git(repo,'rev-parse','HEAD:dist'),'Cambió el árbol dist');
@@ -31,7 +32,7 @@ async function verify(base,ref,phase,meta){
 }
 
 async function main(stage){
-  assert.ok(Object.hasOwn(stages,stage),'Usar smoke, full, browsers o visual');
+  assert.ok(Object.hasOwn(stages,stage),'Etapas válidas: '+Object.keys(stages).join(', '));
   if(stage==='visual') assert.equal(process.platform,'darwin','Baselines aprobadas solo para macOS');
   const ref=process.env.SITE_COMMIT || git(repo,'rev-parse','HEAD');
   assert.match(ref,/^[0-9a-f]{40}$/);
@@ -77,7 +78,9 @@ async function main(stage){
       assert.ok(results.every(t=>t.state==='passed'),'Hay casos fallidos, omitidos o ausentes');
     }else{
       const report=JSON.parse(fs.readFileSync('qa-evidence/pw.json'));
-      assert.ok(report.stats.expected>0 && !report.stats.skipped && !report.stats.flaky && !report.stats.unexpected);
+      const expected = stage==='visual' || stage==='browsers' ? 6 : 2;
+      assert.equal(report.stats.expected,expected,'Revisar el total aprobado de Playwright en '+stage);
+      assert.ok(!report.stats.skipped && !report.stats.flaky && !report.stats.unexpected);
     }
     assert.equal(code,0,'El proceso no terminó correctamente');
   }finally{server.kill()}

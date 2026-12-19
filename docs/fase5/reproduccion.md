@@ -45,3 +45,11 @@ En la PR de infraestructura contra la rama de evidencias, el flujo público comp
 El flujo privado ejecuta Node y smoke sobre el commit de QA fijado y el árbol indicado de la web. Después se separan regresión completa, navegadores y visual. El nombre de cada artefacto identifica etapa, entorno, dos commits, ejecución e intento. Cada etapa guarda las huellas, la revisión del runner y sus informes disponibles incluso si falla. Retención de 14 días. Guardar evidencia por separado para comparaciones posteriores.
 
 Un cambio en dist requiere actualizar SITE_COMMIT y volver a generar los informes. Un cambio de batería requiere actualizar QA_REF en el flujo privado. Revisar los SHA en la PR. No usar secretos de Vercel ni probar una URL privada desde la CI pública. La preparación excluye publicación y merge.
+
+## Comprobaciones de cierre
+
+Con el servidor de la candidata, ejecutar por separado `npm run candidate -- chromium`, `npm run candidate -- firefox` y `npm run candidate -- webkit`. El comando levanta la copia local. Instalar antes cada motor con `npx playwright install --with-deps firefox` o su equivalente y guardar la carpeta qa-evidence de cada etapa antes de iniciar la siguiente. La opción `browsers` sigue ejecutando los tres juntos.
+
+Cada motor debe completar ambos recorridos. La ruta profesional comprueba el perfil y la descarga en vertical y horizontal, incluido 568 × 320. La comparación visual exige las seis regiones aprobadas de macOS. Una incidencia al iniciar un navegador deja la compatibilidad pendiente. Documentar el fallo y contrastarlo en Linux sin desactivar las protecciones del sistema.
+
+El inventario del 18 de diciembre es histórico. El plan vigente conserva 134 identificadores. AJU-06 a AJU-08, TEC-11, VIS-09 y los casos de preferencias dañadas se adaptan al selector de dos modos. La diferencia se comprueba sobre píxeles internos, dimensiones visibles, controles y persistencia. Para comparar FPS consultar el protocolo de rendimiento.

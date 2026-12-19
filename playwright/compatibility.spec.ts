@@ -8,6 +8,13 @@ test.describe('Ruta profesional sin JavaScript',()=>{
     await page.goto('/');
     const cv=page.locator('.cover-cv');
     await expect(cv).toBeVisible();
+    for (const [width,height] of [[390,844],[844,390],[568,320],[390,844]]) {
+      await page.setViewportSize({width,height});
+      await page.evaluate(()=>document.fonts.ready.then(()=>true));
+      await expect(cv).toBeInViewport({ratio:1});
+      await expect(page.locator('#entry-profile')).toBeInViewport({ratio:1});
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
     const href=await cv.getAttribute('href');
     if(!href) throw Error('Falta el destino del CV');
     const pdf=await page.request.get(new URL(href,page.url()).href);
