@@ -77,17 +77,22 @@ test('una visita del salón sobrevive a un fallo de módulo y a un reinicio del 
   },{timeout:45_000});
 
   await test.step('Comprobar la salida tanto en pantalla como en el guardado', async()=>{
+    // The castle is a scene, not a document navigation. Require the original
+    // document to survive the real click and verify its observable changes.
+    const url = page.url();
+    const documentStart = await page.evaluate(()=>performance.timeOrigin);
     const start = Date.now();
-    await page.locator('#leave').click({timeout:20_000});
+    await page.locator('#leave').click({timeout:20_000, noWaitAfter:true});
     const clicked = Date.now();
     // Read DOM and storage in the same frame so a busy renderer cannot split the observations.
     await expect.poll(()=>page.evaluate(k=>({
+      url: location.href, documentStart: performance.timeOrigin,
       inside: document.body.classList.contains('inside'),
       exitHidden: document.querySelector<HTMLElement>('#leave')?.hidden,
       location: document.querySelector('#location-name')?.textContent,
       savedInside: JSON.parse(localStorage.getItem(k) ?? 'null')?.inside,
     }),key),{timeout:5_000}).toEqual({
-      inside:false, exitHidden:true, location:'Distrito del Archivo', savedInside:false,
+      url, documentStart, inside:false, exitHidden:true, location:'Distrito del Archivo', savedInside:false,
     });
     console.log('Salida del castillo (ms)', {click:clicked-start, state:Date.now()-clicked});
   },{timeout:30_000});

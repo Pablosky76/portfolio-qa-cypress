@@ -74,3 +74,5 @@ En macOS con Node 22.17 o posterior de la rama 22, ejecutar `npm run test:firefo
 A 320 × 568, ENT-02 exige que el caso de estudio quede entero dentro de la pantalla. Playwright lo contrasta también con JavaScript desactivado. Mantener el límite de 568 px con y sin barra de desplazamiento.
 
 En Linux se llegó al exterior de noche, pero caducó el paso de salida durante la lectura del estado. Se mantiene el límite total de 120 segundos. El último paso separa el coste del clic del de la lectura y recoge en una sola evaluación la clase del documento, el botón de salida, la ubicación visible y el guardado. Se exigen las cuatro condiciones. Revisar tiempos elevados incluso si pasan las aserciones.
+
+En el botón Volver a la plaza, Playwright registró el clic completo y después agotó el tiempo esperando navegaciones en Chromium Linux. El manejador cambia de escena en el documento actual. Solo ese clic usa `noWaitAfter`. Comprobar la misma URL y el mismo origen temporal del documento junto con el estado del exterior. Se mantienen los límites de tiempo, el clic real sin forzar y las comprobaciones de guardado.
