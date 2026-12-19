@@ -187,7 +187,7 @@ Un elemento puede existir y estar oculto. `be.visible` no comprueba por sí solo
 
 ## 4. Cómo se prepara y se observa el juego
 
-La preparación habitual visita `/`, elige reino, continúa y espera los ajustes. Selecciona PC, apaga música, elige calidad fluida y movimiento reducido, confirma y comprueba el cierre del diálogo. Algunas suites, como las de lectura o fallos, tienen preparaciones diferentes: hay que leer cada archivo.
+La preparación habitual visita `/`, elige reino, continúa y espera los ajustes. Selecciona PC, apaga música, elige Rendimiento y movimiento reducido, confirma y comprueba el cierre del diálogo. Algunas suites, como las de lectura o fallos, tienen preparaciones diferentes: hay que leer cada archivo.
 
 Esto reduce variabilidad y ruido en las comprobaciones; no demuestra ahorro de batería ni fija todos los factores del entorno. `viewport` cambia dimensiones, no simula rendimiento, GPU, teclado móvil ni lector de pantalla de un dispositivo real.
 
@@ -802,36 +802,27 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 
 Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica: ____________________
 
-#### AJU-06 · permite seleccionar calidad automática
+#### AJU-06 · Rendimiento reduce el lienzo frente a Calidad sin cambiar la vista
 
-[Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/preferencias.cy.js#L67) · [Archivo local](../cypress/e2e/personaje/preferencias.cy.js) · Tanda 1
+[Archivo local](../cypress/e2e/personaje/preferencias.cy.js) · Tanda 1
 
-- **Riesgo:** Calidad automática que no se refleja en controles.
-- **Cómo lo explico:** Selecciono auto, confirmo, verifico acceso rápido Auto y select al reabrir.
-- **Límite:** No mide si el algoritmo escoge el nivel óptimo ni FPS.
-- **Práctica:** Distingue selección del modo y eficacia de ese modo.
+Comparo los píxeles internos del lienzo en ambos modos. El modo Rendimiento debe dibujar al menos un 35 % menos sin encoger el área visible. Esto no demuestra una mejora de FPS.
 
 Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica: ____________________
 
-#### AJU-07 · conserva la preferencia de detalle al reabrir ajustes
+#### AJU-07 · conserva el modo Calidad al reabrir ajustes
 
-[Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/preferencias.cy.js#L76) · [Archivo local](../cypress/e2e/personaje/preferencias.cy.js) · Tanda 1
+[Archivo local](../cypress/e2e/personaje/preferencias.cy.js) · Tanda 1
 
-- **Riesgo:** Pérdida de la preferencia de detalle en la misma visita.
-- **Cómo lo explico:** Selecciono detail, reabro y verifico valor y texto de estado no vacío.
-- **Límite:** No verifica cada objeto detallado ni mantiene la opción tras reload.
-- **Práctica:** Explica la debilidad de not.be.empty frente a un mensaje preciso.
+Vuelvo a abrir los ajustes y compruebo el valor elegido y las dimensiones en píxeles.
 
 Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica: ____________________
 
-#### AJU-08 · el acceso rápido cambia de fluida a automática
+#### AJU-08 · el acceso rápido alterna Rendimiento y Calidad en ambos sentidos
 
-[Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/preferencias.cy.js#L85) · [Archivo local](../cypress/e2e/personaje/preferencias.cy.js) · Tanda 1
+[Archivo local](../cypress/e2e/personaje/preferencias.cy.js) · Tanda 1
 
-- **Riesgo:** Acceso rápido sin sincronizar con el panel de ajustes.
-- **Cómo lo explico:** Parto de Fluida, pulso acceso y compruebo Auto y select auto.
-- **Límite:** No recorre todos los modos del control ni mide rendimiento.
-- **Práctica:** Explica qué incoherencia detectaría entre dos controles del mismo estado.
+Alterno dos veces con el botón rápido y contrasto el nombre, el estado accesible y la opción seleccionada.
 
 Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica: ____________________
 
@@ -1527,14 +1518,11 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 
 Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica: ____________________
 
-#### VIS-09 · conserva la calidad automática
+#### VIS-09 · conserva ambos modos gráficos al recargar
 
-[Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/persistencia/visitas.cy.js#L126) · [Archivo local](../cypress/e2e/persistencia/visitas.cy.js) · Tanda 3
+[Archivo local](../cypress/e2e/persistencia/visitas.cy.js) · Tanda 3
 
-- **Riesgo:** Calidad automática no conservada.
-- **Cómo lo explico:** Cambio a auto, recargo y compruebo el selector recuperado.
-- **Límite:** No mide decisiones del algoritmo automático.
-- **Práctica:** Explica por qué la preparación fluida permite observar un cambio real.
+Guardo cada modo y compruebo el almacenamiento antes y después de recargar, además del selector en la siguiente entrada.
 
 Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica: ____________________
 

@@ -89,29 +89,42 @@ describe('Ajustes · controles, movimiento y sonido', () => {
     });
   });
 
-  it('AJU-06 · permite seleccionar calidad automática', () => {
-    cy.get('#controls-action').click();
-    cy.get('#quality-choice').select('auto');
-    cy.get('#controls-confirm').click();
-    cy.get('#quality-action').should('contain', 'Auto');
-    cy.get('#controls-action').click();
-    cy.get('#quality-choice').should('have.value', 'auto');
+  it('AJU-06 · Rendimiento reduce el lienzo frente a Calidad sin cambiar la vista', () => {
+    cy.get('#scene').then(([canvas]) => {
+      const area = canvas.width * canvas.height;
+      const bounds = canvas.getBoundingClientRect();
+      expect(area).to.be.greaterThan(0);
+      cy.get('#controls-action').click();
+      cy.get('#quality-choice option').should('have.length', 2);
+      cy.get('#quality-choice').select('detail');
+      cy.get('#controls-confirm').click();
+      cy.get('#quality-action').should('contain', 'Calidad');
+      cy.get('#scene').should(([updated]) => {
+        expect(area).to.be.at.most(updated.width * updated.height * .65);
+        expect(updated.getBoundingClientRect().width).to.be.closeTo(bounds.width, 1);
+        expect(updated.getBoundingClientRect().height).to.be.closeTo(bounds.height, 1);
+      });
+    });
   });
 
-  it('AJU-07 · conserva la preferencia de detalle al reabrir ajustes', () => {
+  it('AJU-07 · conserva el modo Calidad al reabrir ajustes', () => {
     cy.get('#controls-action').click();
     cy.get('#quality-choice').select('detail');
     cy.get('#controls-confirm').click();
     cy.get('#controls-action').click();
     cy.get('#quality-choice').should('have.value', 'detail');
-    cy.get('#quality-status').should('not.be.empty');
+    cy.get('#quality-status').invoke('text').should('match', /[1-9]\d* × [1-9]\d* px/);
   });
 
-  it('AJU-08 · el acceso rápido cambia de fluida a automática', () => {
-    cy.get('#quality-action').should('contain', 'Fluida');
-    cy.get('#quality-action').click();
-    cy.get('#quality-action').should('contain', 'Auto');
+  it('AJU-08 · el acceso rápido alterna Rendimiento y Calidad en ambos sentidos', () => {
+    cy.get('#quality-action').should('contain', 'Rendimiento').click();
+    cy.get('#quality-action').should('contain', 'Calidad').and('have.attr', 'aria-pressed', 'false');
     cy.get('#controls-action').click();
-    cy.get('#quality-choice').should('have.value', 'auto');
+    cy.get('#quality-choice').should('have.value', 'detail');
+    cy.get('#controls-confirm').click();
+    cy.get('#quality-action').click();
+    cy.get('#quality-action').should('contain', 'Rendimiento').and('have.attr', 'aria-pressed', 'true');
+    cy.get('#controls-action').click();
+    cy.get('#quality-choice').should('have.value', 'fluid');
   });
 });

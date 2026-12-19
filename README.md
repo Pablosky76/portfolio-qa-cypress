@@ -1,6 +1,15 @@
 # Portfolio QA · Cypress
 
-134 casos para el portfolio 3D de Pablo Gutiérrez Mata, organizados en tres tandas. La revisión AURA cubre el recorrido profesional y el mundo interactivo en el código local del rediseño. Los informes enlazados en el portfolio documentan la referencia publicada de 128 casos. [Portfolio publicado](https://portfolio-3d-9mtr.vercel.app).
+## Fase 5 · Riesgos y evidencias
+
+El 18/12/2026 se cruzaron **134 escenarios de Cypress, 134 ejecutados y 134 aprobados** en Chrome local sobre web `0e193ed` y QA `37b8dda`. Los ocho de smoke ya están incluidos. El resultado corresponde a la revisión anterior a las nuevas aserciones. La [regresión pública del día 17](https://github.com/Pablosky76/portfolio-qa-cypress/actions/runs/50035400420) pertenece a otra versión.
+
+- [Auditoría y limitaciones](docs/fase5/auditoria.md) · [134 resultados por ID](docs/fase5/inventario.md)
+- [Decisión para los 65 candidatos](docs/fase5/riesgos.md)
+- [Repetir Cypress y Playwright, controlar referencias y verificar la versión](docs/fase5/reproduccion.md)
+- [Medición exploratoria y protocolo de rendimiento](docs/fase5/rendimiento.md)
+
+Cypress cubre los recorridos principales. Playwright con TypeScript se incorpora para compatibilidad entre navegadores y seis comparaciones visuales de interfaz. Las aprobaciones de la fase 5 requieren revisar sus informes específicos.
 
 ## Las tres tandas
 

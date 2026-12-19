@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, qa/portfolio-evidencias]
   workflow_dispatch:
     inputs:
       site_url:
@@ -23,7 +23,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  inventario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run test:estructura
+      - run: npm run test:infra
+      - run: npm run typecheck
+
   smoke:
+    needs: inventario
+    if: github.base_ref != 'qa/portfolio-evidencias'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -34,12 +50,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Comprobar inventario de casos
-        run: npm run test:estructura
-      - name: Comprobar las herramientas de evidencia
-        run: npm run test:infra
-      - name: Instalar dependencias
-        run: npm ci
+      - run: npm ci
       - name: Registrar el sitio antes de smoke
         id: baseline
         run: node scripts/site-fingerprint.cjs before
@@ -54,7 +65,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: portfolio-smoke-${{ github.run_number }}
+          name: portfolio-smoke-ubuntu-chrome-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             qa-evidence/
             cypress/reports/
@@ -76,8 +87,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Comprobar las herramientas de evidencia
-        run: npm run test:infra
       - name: Instalar dependencias
         run: npm ci
       - name: Comparar el sitio con la referencia de smoke
@@ -96,7 +105,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: portfolio-qa-tanda${{ matrix.tanda }}-${{ github.run_number }}
+          name: portfolio-qa-tanda${{ matrix.tanda }}-ubuntu-chrome-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             qa-evidence/
             cypress/reports/

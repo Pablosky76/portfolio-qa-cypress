@@ -28,6 +28,9 @@ describe('Mapa · orientación y recorridos', () => {
     cy.get('#map-list').findByRole('button', { name: /Castillo del Archivo/ }).click();
     cy.get('#map-dialog').should('not.be.visible');
     cy.get('#status').should('contain', 'Siguiendo el camino hacia Castillo del Archivo');
+    // El aviso aparece incluso si se interrumpe el recorrido.
+    cy.get('body', { timeout: 30000 }).should('have.class', 'inside');
+    cy.get('#leave').should('be.visible');
   });
 
   it('MAP-03 · Enter activa un destino del mapa gráfico', () => {

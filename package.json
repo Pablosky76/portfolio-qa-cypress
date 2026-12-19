@@ -36,15 +36,28 @@
     "test:area:accesibilidad": "cypress run --browser chrome --spec 'cypress/e2e/accesibilidad/**/*.cy.js'",
     "test:regresion": "cypress run --browser chrome",
     "test:estructura": "node scripts/check-suite.cjs",
-    "test:infra": "node --test scripts/site-fingerprint.test.cjs"
+    "test:infra": "node --test scripts/*.test.cjs",
+    "test:firefox-home": "node --experimental-strip-types --test scripts/firefox-home.test.mjs",
+    "test:pw": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:pw:chromium": "playwright test --project=chromium",
+    "test:pw:firefox": "playwright test --project=firefox",
+    "test:pw:webkit": "playwright test --project=webkit",
+    "test:visual": "playwright test --project=visual",
+    "typecheck": "tsc --noEmit",
+    "candidate": "node scripts/candidate.cjs",
+    "perf": "node performance/capture.cjs",
+    "audit:results": "node scripts/inventory.cjs"
   },
   "devDependencies": {
+    "@playwright/test": "1.62.1",
     "@testing-library/cypress": "10.1.3",
+    "@types/node": "22.20.8",
     "axe-core": "4.14.0",
     "cypress": "15.21.2",
     "cypress-axe": "1.7.0",
     "cypress-mochawesome-reporter": "5.0.0",
-    "cypress-real-events": "1.15.1"
+    "cypress-real-events": "1.15.1",
+    "typescript": "5.9.3"
   },
   "engines": {
     "node": ">=22"

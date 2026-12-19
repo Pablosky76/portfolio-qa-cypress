@@ -6,7 +6,7 @@ describe('Smoke · Portada · accesos directos', () => {
 
   it('ENT-01 · presenta a Pablo y abre el caso de estudio en un clic', () => {
     cy.findByRole('heading', { level: 1, name: 'Pablo Gutiérrez Mata' }).should('be.visible');
-    cy.get('.cover-role').should('contain', 'QA Automation');
+    cy.get('.cover-role').should('have.text', 'QA Automation Junior');
     cy.get('#realm-shell').should('not.be.visible');
     cy.get('#qa-entry-link').should('be.visible').and('have.attr', 'href', 'proyecto.html').click();
     cy.location('pathname').should('eq', '/proyecto');
@@ -32,7 +32,10 @@ describe('Smoke · Contenido · perfil y enlaces profesionales', () => {
     cy.title().should('include', 'Perfil profesional');
     cy.get('html').should('have.attr', 'lang', 'es');
     cy.get('h1').should('have.length', 1).and('contain', 'Pablo');
-    cy.get('.reading-role').should('have.text', 'QA Automation');
+    cy.get('.reading-role').should('have.text', 'QA Automation Junior');
+    cy.get('#experience').should('contain', 'Formación práctica').and('contain', 'Prácticas de DAM');
+    cy.get('#experience .entry').filter(':contains("OPPLUS")').should('have.length', 2);
+    cy.get('#skills').should('contain', 'Inglés B2 autodeclarado, sin certificación oficial.');
     cy.get('#experience').should('contain', 'QA Automation Trainee');
     cy.get('#skills').should('contain', 'Cypress');
     cy.get('#education').should('contain', 'Cypress Automation Bootcamp');

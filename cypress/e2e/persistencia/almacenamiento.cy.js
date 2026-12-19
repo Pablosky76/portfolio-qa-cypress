@@ -56,6 +56,11 @@ describe('Recuperación · almacenamiento limitado y datos antiguos', () => {
       expect(visita.x).to.be.within(-23.3, 21.15);
       expect(visita.z).to.be.within(-21.8, 17.5);
       expect(visita.radius).to.eq(45);
+      expect(visita.savedAt).to.be.a('number');
+      // Incluye el radio a pie y la holgura, con el mismo épsilon del controlador.
+      const margen = 0.36 + 0.002 - 1e-7;
+      expect(visita.x).to.be.within(-23.3 + margen, 21.15 - margen);
+      expect(visita.z).to.be.within(-21.8 + margen, 17.5 - margen);
     });
   });
 
@@ -67,7 +72,7 @@ describe('Recuperación · almacenamiento limitado y datos antiguos', () => {
     cy.get('#entry-realm').click();
     cy.get('#controls-dialog', { timeout: 60000 }).should('be.visible');
     cy.get('#motion-choice').should('have.value', 'system');
-    cy.get('#quality-choice').should('have.value', 'auto');
+    cy.get('#quality-choice').should('have.value', 'detail');
     cy.get('#music-volume').should('have.value', '14');
   });
 });

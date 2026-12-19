@@ -15,8 +15,16 @@ describe('Portada · información para selección', () => {
       .and('have.attr', 'href', 'https://github.com/Pablosky76/portfolio-qa-cypress/tree/main/cypress/e2e');
     cy.findByRole('link', { name: 'Pipeline' }).should('be.visible')
       .and('have.attr', 'href', 'https://github.com/Pablosky76/portfolio-qa-cypress/actions/workflows/cypress.yml');
+    cy.get('#welcome header a[href="https://github.com/Pablosky76"]').should('be.visible');
+    cy.get('#welcome header a[href="https://www.linkedin.com/in/pablogutierrezmata"]').should('be.visible');
     cy.viewport(320, 568);
     cy.window().then(window => window.scrollTo(0, 0));
+    cy.get('#welcome a[download], #entry-profile, .cover-role').should('have.length', 3)
+      .each(link => {
+        const rect = link[0].getBoundingClientRect();
+        expect(rect.top).to.be.at.least(0);
+        expect(rect.bottom).to.be.at.most(568);
+      });
     cy.findByRole('link', { name: 'Ver caso de estudio' }).should(($link) => {
       expect($link[0].getBoundingClientRect().bottom).to.be.at.most(568);
     });
@@ -25,6 +33,9 @@ describe('Portada · información para selección', () => {
     cy.findByRole('link', { name: 'Ver caso de estudio' }).should(($link) => {
       expect($link[0].getBoundingClientRect().bottom).to.be.at.most(664);
     }).click();
+    cy.findByRole('link', {name: 'Regresión de Cypress del 17/12/2026'})
+      .should('have.attr', 'href', 'https://github.com/Pablosky76/portfolio-qa-cypress/actions/runs/50035400420');
+    cy.get('.qa-metrics').should('contain', '134');
     cy.findByRole('link', {name: 'Ver incidencia MOV-08'}).click();
     cy.location('hash').should('eq', '#incidencia');
     cy.findByRole('link', {name: 'Ejecución del 24 de noviembre'})
@@ -39,6 +50,9 @@ describe('Portada · información para selección', () => {
     cy.location('hash').should('eq', '#portfolio-proyectos');
     cy.get('#portfolio-proyectos a[href="proyecto.html"]').first().should('be.visible');
 
+    for (const fragment of ['footer-shop', 'familiaconecta', 'evidencias']) {
+      cy.get(`#portfolio-proyectos a[href="proyecto.html#${fragment}"]`).should('be.visible');
+    }
     cy.get('a[href="#portfolio-contacto"]').first().click();
     cy.location('hash').should('eq', '#portfolio-contacto');
     cy.get('#portfolio-contacto a[href="https://www.linkedin.com/in/pablogutierrezmata"]').should('have.attr', 'rel').and('include', 'noopener');
