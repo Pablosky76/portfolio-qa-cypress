@@ -8,6 +8,8 @@ const repo=process.env.PORTFOLIO_DIR || '../portfolio-3d';
 const git=(cwd,...args)=>execFileSync('git',args,{cwd,encoding:'utf8'}).trim();
 const duration=Number(process.env.SAMPLE_SECONDS || 60);
 const port='0';
+const preset=process.env.QUALITY_MODE || 'detail';
+if (!['detail','fluid'].includes(preset)) throw Error('QUALITY_MODE debe ser detail o fluid');
 async function capture(){
   if(!Number.isInteger(duration)||duration<6||duration>3600)throw Error('SAMPLE_SECONDS entre 6 y 3600');
   if(git(repo,'status','--porcelain','--','dist'))throw Error('Hay cambios en dist');
@@ -52,7 +54,7 @@ async function capture(){
     const controls=await page.evaluate(()=>performance.now()-window.__start);
     await page.click('[data-layout=pc]');
     await page.uncheck('#music-enabled');
-    await page.selectOption('#quality-choice','auto');
+    await page.selectOption('#quality-choice',preset);
     await page.click('#controls-confirm');
     await page.click('#theme-action');
     await page.locator('#theme-action[aria-pressed=true]').waitFor();
@@ -75,7 +77,8 @@ async function capture(){
     },duration);
     if(data.hidden||data.samples.length<3||errors.length)throw Error('Muestra incompleta, oculta o con errores de página');
     if(git(repo,'rev-parse','HEAD:dist')!==site||git(repo,'status','--porcelain','--','dist'))throw Error('Cambió el sitio');
-    const meta={time:new Date().toISOString(),os:os.platform(),arch:os.arch(),cpu:os.cpus()[0].model,
+    if(data.samples.some(row=>row[2]!==preset))throw Error('El modo aplicado no coincide con la muestra');
+    const meta={preset,time:new Date().toISOString(),os:os.platform(),arch:os.arch(),cpu:os.cpus()[0].model,
       ramGiB:Math.round(os.totalmem()/2**30),chrome:browser.version(),headless:!process.env.HEADED,viewport,
       seconds:duration,siteTree:site,siteCommit:git(repo,'rev-parse','HEAD'),qa:git('.','rev-parse','HEAD'),
       captureSource:git('.','hash-object','performance/capture.cjs'),controlsMs:Math.round(controls),responseMs:Math.round(response)};

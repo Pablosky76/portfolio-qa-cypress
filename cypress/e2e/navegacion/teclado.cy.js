@@ -91,11 +91,11 @@ describe('Teclado · foco, diálogos y atajos', () => {
   it('TEC-11 · los selectores de ajustes tienen etiquetas utilizables', () => {
     cy.get('#controls-action').click();
     cy.findByLabelText('Movimiento ambiental').select('system');
-    cy.findByLabelText('Calidad del mundo').select('auto');
+    cy.findByLabelText('Calidad del mundo').select('detail');
     cy.get('#controls-confirm').click();
     cy.get('#controls-action').click();
     cy.findByLabelText('Movimiento ambiental').should('have.value', 'system');
-    cy.findByLabelText('Calidad del mundo').should('have.value', 'auto');
+    cy.findByLabelText('Calidad del mundo').should('have.value', 'detail');
   });
 
   it('TEC-12 · una pestaña del CV se puede activar con Enter', () => {

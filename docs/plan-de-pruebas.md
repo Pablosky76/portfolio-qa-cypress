@@ -41,9 +41,9 @@ Comando: `npm run test:tanda1`.
 | [personaje](../cypress/e2e/personaje/preferencias.cy.js) | AJU-03 | reduce el movimiento ambiental tras activarlo |
 | [personaje](../cypress/e2e/personaje/preferencias.cy.js) | AJU-04 | ajusta el volumen y actualiza su porcentaje |
 | [personaje](../cypress/e2e/personaje/preferencias.cy.js) | AJU-05 | la música desactivada deja el audio en pausa |
-| [personaje](../cypress/e2e/personaje/preferencias.cy.js) | AJU-06 | permite seleccionar calidad automática |
-| [personaje](../cypress/e2e/personaje/preferencias.cy.js) | AJU-07 | conserva la preferencia de detalle al reabrir ajustes |
-| [personaje](../cypress/e2e/personaje/preferencias.cy.js) | AJU-08 | el acceso rápido cambia de fluida a automática |
+| [personaje](../cypress/e2e/personaje/preferencias.cy.js) | AJU-06 | Rendimiento reduce el lienzo frente a Calidad sin cambiar la vista |
+| [personaje](../cypress/e2e/personaje/preferencias.cy.js) | AJU-07 | conserva el modo Calidad al reabrir ajustes |
+| [personaje](../cypress/e2e/personaje/preferencias.cy.js) | AJU-08 | el acceso rápido alterna Rendimiento y Calidad en ambos sentidos |
 | [navegacion](../cypress/e2e/navegacion/castillo.cy.js) | CAS-01 | entra al castillo y muestra sus cinco objetos |
 | [navegacion](../cypress/e2e/navegacion/castillo.cy.js) | CAS-02 | sale del castillo con Volver a la plaza |
 | [navegacion](../cypress/e2e/navegacion/castillo.cy.js) | CAS-03 | sale por el control de la puerta |
@@ -127,7 +127,7 @@ Comando: `npm run test:tanda3`.
 | [persistencia](../cypress/e2e/persistencia/visitas.cy.js) | VIS-06 | empezar de nuevo borra el progreso y la noche |
 | [persistencia](../cypress/e2e/persistencia/visitas.cy.js) | VIS-07 | conserva la disposición móvil tras recargar |
 | [persistencia](../cypress/e2e/persistencia/visitas.cy.js) | VIS-08 | conserva la preferencia de movimiento completo |
-| [persistencia](../cypress/e2e/persistencia/visitas.cy.js) | VIS-09 | conserva la calidad automática |
+| [persistencia](../cypress/e2e/persistencia/visitas.cy.js) | VIS-09 | conserva ambos modos gráficos al recargar |
 | [persistencia](../cypress/e2e/persistencia/visitas.cy.js) | VIS-10 | conserva un volumen elegido por el visitante |
 | [persistencia](../cypress/e2e/persistencia/visitas.cy.js) | VIS-11 | no vuelve a activar la música silenciada |
 | [persistencia](../cypress/e2e/persistencia/visitas.cy.js) | VIS-12 | una visita guardada mantiene el acceso directo al perfil |

@@ -72,7 +72,7 @@ describe('Recuperación · almacenamiento limitado y datos antiguos', () => {
     cy.get('#entry-realm').click();
     cy.get('#controls-dialog', { timeout: 60000 }).should('be.visible');
     cy.get('#motion-choice').should('have.value', 'system');
-    cy.get('#quality-choice').should('have.value', 'auto');
+    cy.get('#quality-choice').should('have.value', 'detail');
     cy.get('#music-volume').should('have.value', '14');
   });
 });

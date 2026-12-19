@@ -118,18 +118,20 @@ describe('Persistencia · continuar la visita y preferencias', () => {
     cy.get('body').should('have.attr', 'data-motion', 'full');
   });
 
-  it('VIS-09 · conserva la calidad automática', () => {
+  it('VIS-09 · conserva ambos modos gráficos al recargar', () => {
     const storedQuality = win => JSON.parse(win.localStorage.getItem('pablo-realm-preferences')).quality;
     cy.window().should(win => expect(storedQuality(win)).to.eq('fluid'));
     cy.get('#controls-action').click();
-    cy.get('#quality-choice').select('auto');
-    cy.get('#controls-confirm').click();
-    cy.window().should(win => expect(storedQuality(win)).to.eq('auto'));
-    cy.reload();
-    cy.window().should(win => expect(storedQuality(win)).to.eq('auto'));
-    cy.get('#entry-realm').click();
-    cy.get('#controls-dialog', { timeout: 60000 }).should('be.visible');
-    cy.get('#quality-choice').should('have.value', 'auto');
+    for (const preset of ['detail', 'fluid']) {
+      cy.get('#quality-choice').select(preset);
+      cy.get('#controls-confirm').click();
+      cy.window().should(win => expect(storedQuality(win)).to.eq(preset));
+      cy.reload();
+      cy.window().should(win => expect(storedQuality(win)).to.eq(preset));
+      cy.get('#entry-realm').click();
+      cy.get('#controls-dialog', { timeout: 60000 }).should('be.visible');
+      cy.get('#quality-choice').should('have.value', preset);
+    }
   });
 
   it('VIS-10 · conserva un volumen elegido por el visitante', () => {

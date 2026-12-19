@@ -46,7 +46,7 @@ describe('Recuperación · datos inválidos y recursos no disponibles', () => {
     cy.get('#entry-realm').click();
     cy.get('#controls-dialog', { timeout: 60000 }).should('be.visible');
     cy.get('#motion-choice').should('have.value', 'system');
-    cy.get('#quality-choice').should('have.value', 'auto');
+    cy.get('#quality-choice').should('have.value', 'detail');
     cy.get('#music-volume').should('have.value', '14');
   });
 
@@ -59,7 +59,7 @@ describe('Recuperación · datos inválidos y recursos no disponibles', () => {
     cy.get('#controls-dialog', { timeout: 60000 }).should('be.visible');
     cy.get('#music-volume').should('have.value', '25');
     cy.get('#motion-choice').should('have.value', 'system');
-    cy.get('#quality-choice').should('have.value', 'auto');
+    cy.get('#quality-choice').should('have.value', 'detail');
   });
 
   it('REC-06 · muestra una salida clara si no se descarga el mundo', () => {
