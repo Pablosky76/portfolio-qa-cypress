@@ -59,7 +59,7 @@ El inventario del 18 de diciembre es histórico. El plan vigente conserva 134 id
 - En macOS 27, el Firefox que acompaña a Playwright 1.62.1 puede bloquearse antes de crear una página. La [incidencia 42768](https://github.com/microsoft/playwright/issues/42768) describe el acceso a la carpeta compartida del navegador. La configuración de prueba usa una carpeta temporal privada por proceso de Firefox para HOME y CFFIXED_USER_HOME. Se retira al cerrar el proceso. No requiere acceso total al disco, cambios del navegador instalado ni desactivar el sandbox. Revisar la necesidad de esta medida al actualizar la versión fijada.
 - Para reproducir con las mismas fuentes del proyecto, ejecutar `npm run candidate -- firefox` en la copia de QA y revisar los dos casos de `qa-evidence/pw.json` junto a las huellas de inicio y cierre. Si falla el arranque, distinguirlo de los tiempos agotados dentro de un recorrido. No mezclar resultados de plataformas.
 - Con JavaScript desactivado se consulta el estado de las fuentes de forma síncrona desde el documento. Playwright espera el estado cargado desde el proceso de pruebas antes de medir ambos accesos y el ancho.
-- El recorrido de recuperación carga dos veces el mundo 3D. Conservar, recuperar y salir tienen límites de 55, 45 y 15 segundos respectivamente, con un máximo total de 120 segundos. Se mantienen los 25 segundos por apertura de controles, sin reintentos. Estos límites detectan bloqueos y no representan objetivos de respuesta del producto.
+- El recorrido de recuperación carga dos veces el mundo 3D. Conservar, recuperar y salir tienen límites de 55, 45 y 30 segundos respectivamente, con un máximo total de 120 segundos. Se mantienen los 25 segundos por apertura de controles, sin reintentos. Estos límites detectan bloqueos y no representan objetivos de respuesta del producto.
 
 ### Firefox en macOS y limpieza del perfil temporal
 
@@ -68,3 +68,9 @@ Un informe con dos recorridos aprobados y un error de cierre sigue siendo una ej
 El proceso crea sus propias carpetas Documents y Downloads antes de iniciar el navegador. Si macOS impide retirar una de ellas con EACCES, se elimina únicamente la entrada de denegación de borrado de esa carpeta temporal y se repite el borrado. Se comprueba su propietario y se rechazan destinos externos. Cualquier otro fallo se propaga.
 
 En macOS con Node 22.17 o posterior de la rama 22, ejecutar `npm run test:firefox-home` para reproducir los permisos del caso, el cierre tras un error y la protección de ficheros ajenos. Después ejecutar `npm run candidate -- firefox` y revisar ambos recorridos y el cierre. La comprobación de permisos es específica de macOS.
+
+### Pantalla pequeña y salida del castillo
+
+A 320 × 568, ENT-02 exige que el caso de estudio quede entero dentro de la pantalla. Playwright lo contrasta también con JavaScript desactivado. Mantener el límite de 568 px con y sin barra de desplazamiento.
+
+En Linux se llegó al exterior de noche, pero caducó el paso de salida durante la lectura del estado. Se mantiene el límite total de 120 segundos. El último paso separa el coste del clic del de la lectura y recoge en una sola evaluación la clase del documento, el botón de salida, la ubicación visible y el guardado. Se exigen las cuatro condiciones. Revisar tiempos elevados incluso si pasan las aserciones.

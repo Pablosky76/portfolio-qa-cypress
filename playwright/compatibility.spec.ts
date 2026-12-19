@@ -9,7 +9,7 @@ test.describe('Ruta profesional sin JavaScript',()=>{
     await page.goto('/');
     const cv=page.locator('.cover-cv');
     await expect(cv).toBeVisible();
-    for (const [width,height] of [[390,844],[844,390],[568,320],[390,844]]) {
+    for (const [width,height] of [[390,844],[320,568],[844,390],[568,320],[390,844]]) {
       await page.setViewportSize({width,height});
       // A promise created in a JS-disabled Firefox document can never settle.
       // Poll from the runner and return only synchronous values from the page.
@@ -19,6 +19,7 @@ test.describe('Ruta profesional sin JavaScript',()=>{
       })).toBe('loaded');
       await expect(cv).toBeInViewport({ratio:1});
       await expect(page.locator('#entry-profile')).toBeInViewport({ratio:1});
+      if (width === 320) await expect(page.locator('#qa-entry-link')).toBeInViewport({ratio:1});
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
     const href=await cv.getAttribute('href');
@@ -76,8 +77,18 @@ test('una visita del salón sobrevive a un fallo de módulo y a un reinicio del 
   },{timeout:45_000});
 
   await test.step('Comprobar la salida tanto en pantalla como en el guardado', async()=>{
-    await page.locator('#leave').click();
-    await expect(page.locator('body')).not.toHaveClass(/\binside\b/);
-    expect(JSON.parse((await stored())!).inside).toBe(false);
-  },{timeout:15_000});
+    const start = Date.now();
+    await page.locator('#leave').click({timeout:20_000});
+    const clicked = Date.now();
+    // Read DOM and storage in the same frame so a busy renderer cannot split the observations.
+    await expect.poll(()=>page.evaluate(k=>({
+      inside: document.body.classList.contains('inside'),
+      exitHidden: document.querySelector<HTMLElement>('#leave')?.hidden,
+      location: document.querySelector('#location-name')?.textContent,
+      savedInside: JSON.parse(localStorage.getItem(k) ?? 'null')?.inside,
+    }),key),{timeout:5_000}).toEqual({
+      inside:false, exitHidden:true, location:'Distrito del Archivo', savedInside:false,
+    });
+    console.log('Salida del castillo (ms)', {click:clicked-start, state:Date.now()-clicked});
+  },{timeout:30_000});
 });
