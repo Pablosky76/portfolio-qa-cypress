@@ -68,8 +68,8 @@
 | T06 | Alta | La pérdida de foco vacía los contactos de cámara | Integración · realm-integration, gestures | Base |
 | T07 | Media | Una pinza de 40 px cambia el radio en −2 | Integración · realm-integration, pinch | Base |
 | T08 | Media | Tras levantar un dedo, 35 px cambian el giro en −0,21 rad | Integración · realm-integration, pinch | Base |
-| T09 | Alta | A 390×844 puerta pulsable, vuelta a la plaza y visita recuperable | Cypress MOV-08 | Base |
-| T10 | Alta | Joystick y salto a la vez en iOS y Android. Salto único y parada al soltar | Manual · repetir cinco veces por teléfono | Manual |
+| T09 | Alta | Controles de 44 × 44 o más, sin solapes al girar. Salir sustituye a Montar en el salón. Regreso a la plaza y visita recuperable | Cypress MOV-01 a MOV-04, MOV-07 y MOV-08 | Cambio |
+| T10 | Alta | Joystick y salto a la vez en iOS y Android. Salto único y parada al soltar | Integración · jumpWhileMoving en Chrome. Repetir cinco veces por teléfono | Manual |
 | T11 | Alta | Bloquear y desbloquear durante pinza. Sin deriva 5 s y nueva pinza operativa | Manual · comprobar ambos sistemas | Manual |
 | T12 | Media | Rotar con dos contactos y barra del navegador desplegada. Mando y puerta accesibles sin solaparse | Manual · comparar ambas orientaciones | Manual |
 

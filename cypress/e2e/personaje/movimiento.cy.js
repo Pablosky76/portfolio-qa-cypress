@@ -1,3 +1,11 @@
+function arrastrarJoystick() {
+  cy.get('#joystick-pad').realMouseDown({ position: 'center' });
+  cy.get('#joystick-pad').then(([pad]) => {
+    const radio = pad.getBoundingClientRect().width / 2;
+    cy.wrap(pad).realMouseMove(0, -radio * .6, { position: 'center', keepMouseDownButton: 'left' });
+  });
+}
+
 describe('Movimiento · entradas y parada segura', () => {
   // Antes de cada test, entramos al reino con la música desactivada.
   beforeEach(() => {
@@ -133,6 +141,7 @@ describe('Movimiento · entradas y parada segura', () => {
   });
 
   it('INP-05 · arrastrar y soltar el joystick mueve y detiene al personaje', () => {
+    cy.viewport(390, 844);
     cy.window().should((ventana) => {
       expect(ventana.localStorage.getItem('pablo-realm-visit-v1')).not.to.eq(null);
     });
@@ -142,8 +151,7 @@ describe('Movimiento · entradas y parada segura', () => {
     cy.get('#controls-action').click();
     cy.get('[data-layout=mobile]').click();
     cy.get('#controls-confirm').click();
-    cy.get('#joystick-pad').realMouseDown({ position: 'center' });
-    cy.get('#joystick-pad').realMouseMove(0, -35, { position: 'center', keepMouseDownButton: 'left' });
+    arrastrarJoystick();
     cy.get('@inicio').then((inicio) => {
       cy.window().should((ventana) => {
         const visita = JSON.parse(ventana.localStorage.getItem('pablo-realm-visit-v1'));
@@ -169,6 +177,7 @@ describe('Movimiento · entradas y parada segura', () => {
   });
 
   it('INP-06 · perder el foco durante el joystick no deja movimiento atascado', () => {
+    cy.viewport(844, 390);
     cy.window().should((ventana) => {
       expect(ventana.localStorage.getItem('pablo-realm-visit-v1')).not.to.eq(null);
     });
@@ -178,8 +187,7 @@ describe('Movimiento · entradas y parada segura', () => {
     cy.get('#controls-action').click();
     cy.get('[data-layout=mobile]').click();
     cy.get('#controls-confirm').click();
-    cy.get('#joystick-pad').realMouseDown({ position: 'center' });
-    cy.get('#joystick-pad').realMouseMove(0, -35, { position: 'center', keepMouseDownButton: 'left' });
+    arrastrarJoystick();
     cy.get('@inicio').then((inicio) => {
       cy.window().should((ventana) => {
         const visita = JSON.parse(ventana.localStorage.getItem('pablo-realm-visit-v1'));
@@ -188,7 +196,10 @@ describe('Movimiento · entradas y parada segura', () => {
     });
     cy.window().trigger('blur');
     // La captura sigue viva. Soltar antes de comprobarlo ocultaría la regresión.
-    cy.get('#joystick-pad').realMouseMove(0, -32, { position: 'center', keepMouseDownButton: 'left' });
+    cy.get('#joystick-pad').then(([pad]) => {
+      cy.wrap(pad).realMouseMove(0, -pad.getBoundingClientRect().height / 4,
+        { position: 'center', keepMouseDownButton: 'left' });
+    });
     cy.get('#joystick-thumb').should(thumb => {
       const centre = el => {
         const rect = el.getBoundingClientRect();

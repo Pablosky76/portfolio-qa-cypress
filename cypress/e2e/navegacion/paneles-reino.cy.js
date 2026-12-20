@@ -1,3 +1,5 @@
+import { comprobarControlesMoviles } from '../../support/controles-moviles';
+
 describe('Interacciones · paneles y preferencias del reino', () => {
   // Antes de cada test, entramos al reino con la música desactivada.
   beforeEach(() => {
@@ -79,7 +81,7 @@ describe('Interacciones · paneles y preferencias del reino', () => {
     cy.get('#motion-choice').select('reduced');
     cy.get('#music-enabled').should('not.be.checked');
     cy.get('#controls-confirm').click();
-    cy.get('#touch-pad').should('be.visible');
+    comprobarControlesMoviles();
     cy.get('#controls-action').click();
     cy.get('[data-layout="mobile"]').should('have.attr', 'aria-pressed', 'true');
     cy.get('#motion-choice').should('have.value', 'reduced');

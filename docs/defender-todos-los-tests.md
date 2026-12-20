@@ -623,7 +623,7 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/navegacion/paneles-reino.cy.js#L75) · [Archivo local](../cypress/e2e/navegacion/paneles-reino.cy.js) · Tanda 1
 
 - **Riesgo:** Cambiar a móvil sin guardar la preferencia durante la visita.
-- **Cómo lo explico:** Selecciono móvil y movimiento reducido, verifico joystick y ajustes al reabrir.
+- **Cómo lo explico:** Elijo móvil y movimiento reducido, compruebo la disposición táctil y vuelvo a abrir Ajustes para revisar la selección y la música.
 - **Límite:** No hay recarga; la persistencia entre cargas se prueba en VIS.
 - **Práctica:** Compara reabrir ajustes con recargar la página.
 
@@ -752,7 +752,7 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/preferencias.cy.js#L20) · [Archivo local](../cypress/e2e/personaje/preferencias.cy.js) · Tanda 1
 
 - **Riesgo:** Quedar bloqueado en controles móviles al volver a PC.
-- **Cómo lo explico:** Paso a móvil y después a PC; compruebo data-controls y joystick oculto.
+- **Cómo lo explico:** Compruebo los controles táctiles antes de volver a PC. Después verifico que desaparece el joystick y vuelven el atajo Espacio y el botón Ver personaje.
 - **Límite:** No acredita un teclado o un dispositivo móvil físicos.
 - **Práctica:** Añade mentalmente la comprobación intermedia que evita un falso aprobado.
 
@@ -1172,12 +1172,14 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 
 ### MOV · Pantallas y controles móviles
 
+La [comprobación compartida](../cypress/support/controles-moviles.js) verifica tamaño, posición, separación y acceso al centro de cada control. El joystick está a la izquierda. A la derecha se agrupan la vista y la mochila sobre la montura y el salto. En el castillo, la salida ocupa el lugar de la montura.
+
 #### MOV-01 · el canvas ocupa la ventana del móvil sin desbordarla
 
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/pantallas.cy.js#L16) · [Archivo local](../cypress/e2e/personaje/pantallas.cy.js) · Tanda 2
 
 - **Riesgo:** Canvas o acceso QA fuera de la pantalla móvil.
-- **Cómo lo explico:** A 390×844 compruebo rectángulo del canvas, ancho del documento y enlace QA visible; guardo captura.
+- **Cómo lo explico:** A 390 × 844 mido el lienzo y el ancho del documento, compruebo el enlace de QA y las áreas táctiles y guardo una captura.
 - **Límite:** No acredita que el 3D esté bien dibujado ni prueba un teléfono real.
 - **Práctica:** Explica tamaño interno del canvas frente a su rectángulo CSS.
 
@@ -1188,7 +1190,7 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/pantallas.cy.js#L27) · [Archivo local](../cypress/e2e/personaje/pantallas.cy.js) · Tanda 2
 
 - **Riesgo:** Girar la pantalla rompe tamaño o controles.
-- **Cómo lo explico:** Cambio a 844×390; verifico canvas y que montar sigue funcionando.
+- **Cómo lo explico:** Giro a 844 × 390, monto, reduzco a 568 × 320 y regreso a 390 × 844 para desmontar. Compruebo la disposición en cada tamaño.
 - **Límite:** Viewport no reproduce sensores ni toda la rotación de un dispositivo.
 - **Práctica:** Explica qué se comprueba además de las dimensiones.
 
@@ -1199,7 +1201,7 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/pantallas.cy.js#L38) · [Archivo local](../cypress/e2e/personaje/pantallas.cy.js) · Tanda 2
 
 - **Riesgo:** Volver a escritorio sobrescribe la disposición elegida.
-- **Cómo lo explico:** Tras preparar móvil paso a 1440×900; compruebo data-controls mobile, joystick y ancho.
+- **Cómo lo explico:** Amplío a 1440 × 900. Compruebo el modo móvil, el ancho del lienzo y que se pueden pulsar los controles y las etiquetas visibles.
 - **Límite:** No prueba preferencia guardada después de recargar.
 - **Práctica:** Distingue tamaño de pantalla de preferencia explícita del visitante.
 
@@ -1210,7 +1212,7 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/pantallas.cy.js#L47) · [Archivo local](../cypress/e2e/personaje/pantallas.cy.js) · Tanda 2
 
 - **Riesgo:** Cámara o montura no responden desde controles móviles.
-- **Cómo lo explico:** Pulso ambos botones y compruebo retrato y aria-pressed de montura.
+- **Cómo lo explico:** Toco Personaje, monto, reviso los controles, vuelvo a Ciudad y compruebo el mensaje de salto con montura.
 - **Límite:** Se ejecuta en Chrome de escritorio con viewport móvil.
 - **Práctica:** Explica por qué no puedes afirmar interacción táctil física.
 
@@ -1232,7 +1234,7 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/pantallas.cy.js#L61) · [Archivo local](../cypress/e2e/personaje/pantallas.cy.js) · Tanda 2
 
 - **Riesgo:** Ayuda móvil oculta instrucciones o no permite cerrar.
-- **Cómo lo explico:** Abro por nombre, compruebo texto joystick y cierro por botón accesible.
+- **Cómo lo explico:** Abro Ayuda y verifico las instrucciones del joystick izquierdo, las acciones de la derecha y la salida del castillo. Compruebo que los atajos de teclado quedan ocultos y cierro la guía.
 - **Límite:** No certifica comprensión ni lectura con asistencia.
 - **Práctica:** Explica el valor de usar nombre accesible en ambos controles.
 
@@ -1243,7 +1245,7 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/pantallas.cy.js#L68) · [Archivo local](../cypress/e2e/personaje/pantallas.cy.js) · Tanda 2
 
 - **Riesgo:** Ajustes inaccesibles en 320 píxeles.
-- **Cómo lo explico:** Cambio viewport, abro ajustes, selecciono full y desplazo hasta confirmar; verifico estado y cierre.
+- **Cómo lo explico:** A 320 × 568 compruebo la disposición y abro Ajustes. Activo el movimiento completo, confirmo y verifico el cambio y el cierre.
 - **Límite:** No es zoom real al 400 % ni una prueba de todos los campos.
 - **Práctica:** Justifica scrollIntoView en lugar de force true.
 
@@ -1254,7 +1256,7 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/pantallas.cy.js#L77) · [Archivo local](../cypress/e2e/personaje/pantallas.cy.js) · Tanda 2
 
 - **Riesgo:** Acceso al castillo o salida por puerta bloqueados en móvil.
-- **Cómo lo explico:** Pulso marker, verifico interior, salgo por botón de puerta y espero exterior y joystick.
+- **Cómo lo explico:** Entro por el marcador. Compruebo que Salir sustituye a Montar, abro y cierro la mochila y giro la pantalla. Salgo a la plaza, compruebo los controles y vuelvo al inicio con la partida guardada.
 - **Límite:** No comprueba todos los puntos de colisión del edificio.
 - **Práctica:** Explica el defecto real de la mochila y por qué no se relajó el clic.
 
@@ -1409,7 +1411,7 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/movimiento.cy.js#L135) · [Archivo local](../cypress/e2e/personaje/movimiento.cy.js) · Tanda 2
 
 - **Riesgo:** Joystick que no mueve o no se detiene al soltar.
-- **Cómo lo explico:** Paso a móvil, hago arrastre nativo sobre joystick, confirmo desplazamiento y compruebo parada tras soltar.
+- **Cómo lo explico:** A 390 × 844 arrastro desde el centro una distancia proporcional al radio del joystick. Compruebo el avance y la parada tras soltar.
 - **Límite:** Usa ratón, no el subsistema táctil de un teléfono físico.
 - **Práctica:** Explica keepMouseDownButton y el cambio de disposición dentro del caso.
 
@@ -1420,9 +1422,9 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/personaje/movimiento.cy.js#L171) · [Archivo local](../cypress/e2e/personaje/movimiento.cy.js) · Tanda 2
 
 - **Riesgo:** Joystick atascado tras perder el foco.
-- **Cómo lo explico:** Mantengo arrastre, confirmo movimiento, envío blur y después mouseUp; compruebo parada.
-- **Límite:** Con blur seguido de mouseUp, el caso no aísla por completo el efecto individual de blur.
-- **Práctica:** Propón una prueba complementaria que distinga liberar foco de soltar el puntero.
+- **Cómo lo explico:** A 844 × 390 arrastro, compruebo el avance y envío blur. Muevo el puntero sin soltar y verifico que el mando sigue centrado. Después suelto y comparo dos guardados.
+- **Límite:** La pérdida de foco es sintética. El bloqueo de un teléfono requiere una comprobación física.
+- **Práctica:** Explica por qué hay que comprobar el centro antes de soltar el puntero.
 
 Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica: ____________________
 
@@ -1501,7 +1503,7 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/persistencia/visitas.cy.js#L102) · [Archivo local](../cypress/e2e/persistencia/visitas.cy.js) · Tanda 3
 
 - **Riesgo:** Perder la disposición móvil guardada.
-- **Cómo lo explico:** Elijo móvil, recargo y verifico selección y data-controls mobile en ajustes.
+- **Cómo lo explico:** Elijo móvil y recargo. Compruebo la selección guardada, confirmo y verifico la posición y el acceso a los controles.
 - **Límite:** No necesita un teléfono físico para comprobar ese dato.
 - **Práctica:** Distingue este caso de MOV-03, que solo cambia viewport.
 
@@ -1862,7 +1864,7 @@ Mi nivel comprobado: ☐ 0 · ☐ 1 · ☐ 2 · ☐ 3. Evidencia de mi práctica
 [Código del caso](https://github.com/Pablosky76/portfolio-qa-cypress/blob/a9bb54443c36f97e097422410292b9f24be1b1b2/cypress/e2e/accesibilidad/otros-estados.cy.js#L45) · [Archivo local](../cypress/e2e/accesibilidad/otros-estados.cy.js) · Tanda 3
 
 - **Riesgo:** Barreras HTML detectables automáticamente en mapa móvil.
-- **Cómo lo explico:** Cambio a 390×844, abro mapa y espero el diálogo. Inyecto axe, ejecuto sus reglas predeterminadas y escribo los problemas en AXE-12.json si aparecen.
+- **Cómo lo explico:** Entro en modo móvil a 390 × 844, compruebo el joystick y abro el mapa. Ejecuto axe con el diálogo visible y guardo las incidencias en AXE-12.json.
 - **Límite:** El aprobado se limita al documento examinado a 390×844 con mapa abierto; no certifica canvas, comprensión, lector de pantalla o toda la aplicación.
 - **Práctica:** Localiza el estado previo a injectAxe; en una copia local introduce una barrera y explica la regla y el nodo del informe.
 

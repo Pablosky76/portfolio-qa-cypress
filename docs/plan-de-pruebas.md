@@ -8,6 +8,21 @@ Prioridad alta: acceso al portfolio y CV, recuperación frente a fallos, conserv
 
 Los archivos se agrupan en entrada, navegación, personaje, persistencia y accesibilidad. Las categorías de las tablas conservan los nombres de los comandos específicos. Las tandas contienen 43, 46 y 45 casos.
 
+## Controles móviles
+
+[La comprobación compartida](../cypress/support/controles-moviles.js) mide los controles en píxeles CSS y consulta qué elemento recibe el toque central. Exige objetivos de al menos 44 × 44, dentro de la ventana y sin solaparse. Las flechas forman parte del joystick y dejan libre el centro para arrastrar.
+
+| Casos | Comprobación |
+| --- | --- |
+| MOV-01, MOV-02, MOV-03 y MOV-07 | Joystick a la izquierda, acciones a la derecha y herramientas arriba. Se cubren 320 × 568, 390 × 844, 568 × 320, 844 × 390 y 1440 × 900 con el modo móvil seleccionado. |
+| MOV-04 a MOV-06 | Cambio de vista, salto con montura, mapa y guía táctil. |
+| MOV-08 | Salir sustituye a Montar en el salón. Abrir la mochila, cerrarla y girar la pantalla mantienen la salida accesible. Al regresar se recupera Montar. |
+| INP-05 a INP-07 | Arrastre proporcional al tamaño del mando, parada al soltar o perder el foco y avance con un toque. |
+| AJU-01, REI-05 y VIS-07 | Cambio de modo, reapertura de ajustes y recuperación del modo guardado. |
+| AXE-12 y LEC-03 | Mapa con el modo móvil activo y apertura, cierre y retorno del foco de la mochila. |
+
+El script de integración del motor simula el salto con un segundo contacto mientras se mantiene el joystick. La prueba física en iOS y Android sigue siendo manual.
+
 ## Inventario por tanda
 
 ### Tanda 1 · 43 casos

@@ -1,3 +1,5 @@
+import { comprobarControlesMoviles } from '../../support/controles-moviles';
+
 describe('Persistencia · continuar la visita y preferencias', () => {
   // Antes de cada test, entramos al reino con la música desactivada.
   beforeEach(() => {
@@ -105,6 +107,8 @@ describe('Persistencia · continuar la visita y preferencias', () => {
     cy.get('#controls-dialog', { timeout: 60000 }).should('be.visible');
     cy.get('[data-layout=mobile]').should('have.attr', 'aria-pressed', 'true');
     cy.get('body').should('have.attr', 'data-controls', 'mobile');
+    cy.get('#controls-confirm').click();
+    comprobarControlesMoviles();
   });
 
   it('VIS-08 · conserva la preferencia de movimiento completo', () => {

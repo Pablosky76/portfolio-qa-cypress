@@ -1,3 +1,5 @@
+import { comprobarControlesMoviles } from '../../support/controles-moviles';
+
 // Tanda 1 · Cypress: acciones y resultados observables.
 // https://docs.cypress.io/api/commands/trigger
 describe('Ajustes · controles, movimiento y sonido', () => {
@@ -21,11 +23,14 @@ describe('Ajustes · controles, movimiento y sonido', () => {
     cy.get('[data-layout="mobile"]').click();
     cy.get('#controls-confirm').click();
     cy.get('body').should('have.attr', 'data-controls', 'mobile');
+    comprobarControlesMoviles();
     cy.get('#controls-action').click();
     cy.get('[data-layout="pc"]').click();
     cy.get('#controls-confirm').click();
     cy.get('body').should('have.attr', 'data-controls', 'pc');
     cy.get('#touch-pad').should('not.be.visible');
+    cy.get('#jump-action kbd').should('be.visible').and('have.text', 'Espacio');
+    cy.findByRole('button', { name: 'Ver personaje' }).should('be.visible');
   });
 
   it('AJU-02 · activa el movimiento ambiental completo', () => {

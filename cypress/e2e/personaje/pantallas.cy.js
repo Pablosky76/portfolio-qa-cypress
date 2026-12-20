@@ -1,3 +1,5 @@
+import { comprobarControlesMoviles } from '../../support/controles-moviles';
+
 describe('Pantallas · mundo en móvil y cambios de tamaño', () => {
   beforeEach(() => {
     cy.viewport(390, 844);
@@ -20,6 +22,7 @@ describe('Pantallas · mundo en móvil y cambios de tamaño', () => {
     });
     cy.document().its('documentElement.scrollWidth').should('eq', 390);
     cy.get('#qa-world-link').should('be.visible').and('have.attr', 'href', 'proyecto.html');
+    comprobarControlesMoviles();
     cy.screenshot('plaza-movil');
   });
 
@@ -30,14 +33,21 @@ describe('Pantallas · mundo en móvil y cambios de tamaño', () => {
       expect(rect.width).to.eq(844);
       expect(rect.height).to.eq(390);
     });
-    cy.get('#mount-action').click();
+    comprobarControlesMoviles();
+    cy.findByRole('button', { name: 'Montar', exact: true }).click();
     cy.get('#mount-action').should('have.attr', 'aria-pressed', 'true');
+    cy.viewport(568, 320);
+    comprobarControlesMoviles();
+    cy.viewport(390, 844);
+    comprobarControlesMoviles();
+    cy.findByRole('button', { name: 'Desmontar' }).click();
+    cy.get('#mount-action').should('have.attr', 'aria-pressed', 'false');
   });
 
   it('MOV-03 · volver a escritorio conserva el modo elegido', () => {
     cy.viewport(1440, 900);
     cy.get('body').should('have.attr', 'data-controls', 'mobile');
-    cy.get('#touch-pad').should('be.visible');
+    comprobarControlesMoviles();
     cy.get('#scene').should(($canvas) => {
       expect($canvas[0].getBoundingClientRect().width).to.eq(1440);
     });
@@ -53,10 +63,15 @@ describe('Pantallas · mundo en móvil y cambios de tamaño', () => {
   });
 
   it('MOV-04 · los botones de cámara y montura son utilizables en móvil', () => {
-    cy.get('#camera-action').click();
+    cy.findByRole('button', { name: 'Personaje' }).click();
     cy.get('body').should('have.class', 'portrait-mode');
-    cy.get('#mount-action').click();
+    cy.findByRole('button', { name: 'Montar', exact: true }).click();
     cy.get('#mount-action').should('have.attr', 'aria-pressed', 'true');
+    comprobarControlesMoviles();
+    cy.findByRole('button', { name: 'Ciudad' }).click();
+    cy.get('body').should('not.have.class', 'portrait-mode');
+    cy.findByRole('button', { name: 'Saltar' }).click();
+    cy.get('#status').should('contain', 'Salto del sable');
   });
 
   it('MOV-05 · el mapa permite elegir destino en móvil', () => {
@@ -67,14 +82,20 @@ describe('Pantallas · mundo en móvil y cambios de tamaño', () => {
   });
 
   it('MOV-06 · la ayuda se puede leer y cerrar en móvil', () => {
-    cy.findByRole('button', { name: 'Cómo explorar' }).click();
-    cy.findByRole('dialog', { name: 'Guía del viajero' }).should('contain', 'joystick');
+    cy.findByRole('button', { name: 'Ayuda' }).click();
+    cy.findByRole('dialog', { name: 'Guía del viajero' })
+      .find('.touch-guide').should('be.visible')
+      .and('contain', 'joystick izquierdo')
+      .and('contain', 'Salir sustituye a Montar')
+      .invoke('text').should('match', /abajo a la derecha/i);
+    cy.get('#help-dialog kbd').should('not.be.visible');
     cy.findByRole('button', { name: 'Cerrar ayuda' }).click();
     cy.get('#help-dialog').should('not.be.visible');
   });
 
   it('MOV-07 · los ajustes siguen disponibles en una pantalla estrecha', () => {
     cy.viewport(320, 568);
+    comprobarControlesMoviles();
     cy.get('#controls-action').click();
     cy.findByRole('dialog', { name: 'Elige cómo explorar' })
       .findByRole('link', { name: 'Volver al inicio' }).should('have.attr', 'href', './');
@@ -89,11 +110,19 @@ describe('Pantallas · mundo en móvil y cambios de tamaño', () => {
     cy.get('#save-game').should('not.be.checked').check();
     cy.get('#controls-confirm').scrollIntoView().click();
     cy.get('#controls-dialog').should('not.be.visible');
-    cy.get('#marker').click();
+    cy.findByRole('button', { name: 'Entrar al castillo del Archivo' }).click();
     cy.get('body').should('have.class', 'inside');
+    comprobarControlesMoviles({ interior: true });
+    cy.findByRole('button', { name: 'Mochila' }).click();
+    cy.get('#inventory-close').click();
+    cy.get('#inventory-action').should('have.focus');
+    cy.viewport(568, 320);
+    comprobarControlesMoviles({ interior: true });
+    cy.viewport(390, 844);
+    comprobarControlesMoviles({ interior: true });
     cy.findByRole('button', { name: 'Salir a la plaza · Puerta del castillo' }).click();
     cy.get('body').should('not.have.class', 'inside');
-    cy.get('#touch-pad').should('be.visible');
+    comprobarControlesMoviles();
     cy.findByRole('link', { name: 'Volver al inicio' }).should('be.visible').focus().realPress('Enter');
     cy.location('pathname').should('eq', '/');
     cy.findByRole('heading', { level: 1, name: 'Pablo Gutiérrez Mata' }).should('be.visible');
